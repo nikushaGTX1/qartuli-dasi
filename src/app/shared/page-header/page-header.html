@@ -1,0 +1,22 @@
+<section class="page-header">
+  <div class="container">
+    <nav aria-label="ნავიგაციის ბილიკი">
+      <ol class="crumbs">
+        <li><a routerLink="/">მთავარი</a></li>
+        @for (c of crumbs(); track c.label; let last = $last) {
+          <li>
+            @if (c.link && !last) {
+              <a [routerLink]="c.link">{{ c.label }}</a>
+            } @else {
+              <span aria-current="page">{{ c.label }}</span>
+            }
+          </li>
+        }
+      </ol>
+    </nav>
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) {
+      <p>{{ subtitle() }}</p>
+    }
+  </div>
+</section>

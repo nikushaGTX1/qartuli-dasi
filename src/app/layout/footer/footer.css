@@ -1,0 +1,44 @@
+.footer { background: var(--ink); color: #f3e6e7; padding: 64px 0 32px; }
+.footer a { color: #f3e6e7; }
+.footer a:hover { color: var(--white); }
+
+.footer-top { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
+.footer-brand { flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 1.7; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 56px; height: 56px; }
+.brand-name { font-family: var(--font-serif); font-weight: 800; font-size: 22px; color: var(--white); }
+
+.footer-col { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.footer-title { font-weight: 800; color: var(--white); font-size: 15px; }
+
+.newsletter { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.newsletter-row { display: flex; gap: 8px; }
+.newsletter input {
+  flex: 1; min-width: 0; height: 48px; padding: 0 14px;
+  border: 1px solid var(--muted); background: #2a2424; color: var(--white); border-radius: var(--radius);
+}
+.newsletter input::placeholder { color: #b9abac; }
+.newsletter button {
+  height: 48px; padding: 0 18px; background: var(--red); color: var(--white);
+  border: 0; border-radius: var(--radius); font-weight: 700; cursor: pointer;
+}
+.newsletter button:hover { background: #d42a3a; }
+.sent { font-size: 14px; }
+
+.footer-bottom {
+  margin-top: 40px; border-top: 1px solid #3a3232; padding-top: 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  font-size: 13px; color: #cdbfc0;
+}
+.legal { display: flex; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  /* extra bottom room so the tab bar never covers the footer */
+  .footer { padding: 44px 0 calc(96px + env(safe-area-inset-bottom)); }
+  .footer-top { gap: 32px 24px; }
+  .footer-brand { flex-basis: 100%; }
+  .footer-col { flex: 1 1 40%; gap: 12px; }
+  .newsletter { flex-basis: 100%; }
+  .newsletter input, .newsletter button { height: 52px; font-size: 16px; border-radius: 10px; }
+  .footer-bottom { margin-top: 32px; flex-direction: column; }
+}

@@ -1,0 +1,13 @@
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.reasons li { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--bg-alt); border-top: 4px solid var(--red); }
+.num { font-family: var(--font-serif); font-size: 40px; font-weight: 800; color: var(--red); line-height: 1; }
+.reasons strong { font-size: 19px; }
+.reasons span:last-child { color: var(--muted); line-height: 1.65; }
+
+@media (max-width: 768px) {
+  .reasons { gap: 10px; }
+  .reasons li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 18px; border-radius: 14px; border-top: 0; border-left: 4px solid var(--red); }
+  .num { grid-row: 1 / span 2; font-size: 30px; }
+  .reasons strong { font-size: 16px; }
+  .reasons span:last-child { font-size: 14px; }
+}

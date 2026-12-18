@@ -1,0 +1,22 @@
+<nav class="tabbar" aria-label="სწრაფი ნავიგაცია">
+  @for (t of left; track t.path) {
+    <a class="tab" [routerLink]="t.path" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: t.path === '/' }">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="t.icon"/></svg>
+      <span>{{ t.label }}</span>
+    </a>
+  }
+
+  <a class="tab join" routerLink="/join" routerLinkActive="active" ariaCurrentWhenActive="page">
+    <span class="join-circle" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </span>
+    <span>გაწევრიანდი</span>
+  </a>
+
+  @for (t of right; track t.path) {
+    <a class="tab" [routerLink]="t.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="t.icon"/></svg>
+      <span>{{ t.label }}</span>
+    </a>
+  }
+</nav>

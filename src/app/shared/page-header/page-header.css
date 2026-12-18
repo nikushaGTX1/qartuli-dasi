@@ -1,0 +1,27 @@
+.page-header {
+  background: var(--red);
+  color: var(--white);
+  padding: 48px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::after {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 260px; height: 260px; border-radius: 50%;
+  border: 40px solid rgba(255, 255, 255, .07);
+}
+.crumbs { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.crumbs li + li::before { content: '/'; margin-right: 8px; opacity: .6; }
+.crumbs a { color: var(--white); opacity: .85; }
+.crumbs a:hover { opacity: 1; color: var(--white); text-decoration: underline; }
+h1 { font-family: var(--font-serif); font-weight: 800; font-size: clamp(32px, 5vw, 52px); line-height: 1.2; }
+p { margin-top: 14px; font-size: 18px; line-height: 1.7; max-width: 720px; }
+
+@media (max-width: 768px) {
+  .page-header { padding: 24px 0 32px; }
+  .crumbs { margin-bottom: 10px; font-size: 13px; }
+  h1 { font-size: 30px; }
+  p { font-size: 15px; margin-top: 8px; }
+  .page-header::after { width: 160px; height: 160px; border-width: 26px; right: -50px; top: -50px; }
+}

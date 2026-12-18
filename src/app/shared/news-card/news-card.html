@@ -1,0 +1,8 @@
+<a class="card" [routerLink]="['/news', item().id]">
+  <img [src]="item().image" alt="" class="cover" loading="lazy">
+  <span class="body">
+    <span class="eyebrow">{{ item().category }} · {{ item().date }}</span>
+    <span class="title">{{ item().title }}</span>
+    <span class="summary">{{ item().summary }}</span>
+  </span>
+</a>

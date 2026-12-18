@@ -1,0 +1,33 @@
+.program { background: var(--bg-alt); }
+.intro { max-width: 680px; margin-bottom: 40px; }
+.intro p { font-size: 17px; line-height: 1.7; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.card {
+  background: var(--white); padding: 32px 28px; border-top: 4px solid var(--red);
+  color: var(--ink); display: flex; flex-direction: column; gap: 14px;
+  transition: transform .15s, box-shadow .15s;
+}
+.card:hover { color: var(--ink); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28, 23, 23, .08); }
+.num { font-family: var(--font-serif); font-size: 44px; font-weight: 800; color: var(--red); line-height: 1; }
+.card-title { font-weight: 800; font-size: 20px; line-height: 1.4; }
+.card-text { font-size: 15px; line-height: 1.65; color: var(--muted); flex: 1; }
+.more { font-weight: 700; font-size: 14px; color: var(--red); }
+
+/* Phones: swipeable card row */
+@media (max-width: 768px) {
+  .intro { margin-bottom: 24px; }
+  .intro p { font-size: 15px; }
+  .cards {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px; padding: 4px 20px 16px; scroll-padding-left: 20px;
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 80%; scroll-snap-align: start; padding: 24px 22px; border-radius: 14px; border-top-width: 5px; }
+  .card:hover { transform: none; }
+  .num { font-size: 36px; }
+  .card-title { font-size: 18px; }
+  .swipe-hint { display: flex; }
+}
+.swipe-hint { display: none; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 4px; }

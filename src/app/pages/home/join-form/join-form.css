@@ -1,0 +1,48 @@
+.join { background: var(--red); color: var(--white); }
+.join-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 80px; padding-bottom: 80px; }
+
+.join-text { flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px; }
+.join-text h2 { font-family: var(--font-serif); font-size: clamp(32px, 4vw, 44px); font-weight: 800; line-height: 1.2; }
+.join-text p { font-size: 18px; line-height: 1.7; }
+
+.join-card { flex: 1 1 460px; min-width: 0; background: var(--white); color: var(--ink); padding: 32px; border-radius: var(--radius); }
+
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.full { grid-column: 1 / -1; }
+label { font-size: 14px; font-weight: 600; }
+
+input[type='text'], input[type='tel'], select {
+  height: 48px; padding: 0 14px; border: 1px solid #cfc4c2; border-radius: var(--radius);
+  font-size: 15px; background: var(--white); color: var(--ink); width: 100%;
+}
+input:focus, select:focus { border-color: var(--red); outline: none; box-shadow: 0 0 0 3px #f6d3d6; }
+[aria-invalid='true'] { border-color: var(--red); }
+
+.consent label { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; line-height: 1.5; cursor: pointer; }
+.consent input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--red); }
+
+.error { font-size: 13px; color: var(--red); font-weight: 600; }
+
+.submit {
+  height: 54px; background: var(--red-dark); color: var(--white); border: 0; border-radius: var(--radius);
+  font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.submit:hover { background: #6f1019; }
+
+.success { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.success strong { font-family: var(--font-serif); font-size: 28px; color: var(--red); }
+
+@media (max-width: 520px) {
+  form { grid-template-columns: 1fr; }
+  .join-card { padding: 24px; }
+}
+
+@media (max-width: 768px) {
+  .join-inner { padding-top: 48px; padding-bottom: 48px; gap: 24px; }
+  .join-text h2 { font-size: 28px; }
+  .join-text p { font-size: 15px; }
+  .join-card { padding: 22px 18px; border-radius: 16px; }
+  input[type='text'], input[type='tel'], select { height: 52px; font-size: 16px; border-radius: 10px; }
+  .submit { border-radius: 12px; }
+}

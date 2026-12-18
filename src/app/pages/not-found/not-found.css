@@ -1,0 +1,5 @@
+.nf { padding: 120px 0; text-align: center; }
+.nf-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.code { font-family: var(--font-serif); font-size: 120px; font-weight: 800; color: var(--red); line-height: 1; }
+h1 { font-family: var(--font-serif); font-size: 36px; font-weight: 800; }
+p { color: var(--muted); font-size: 17px; }

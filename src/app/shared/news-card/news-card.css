@@ -1,0 +1,18 @@
+:host { display: block; }
+.card { display: flex; flex-direction: column; height: 100%; color: var(--ink); background: var(--white); border: 1px solid var(--line); transition: box-shadow .15s, transform .15s; }
+.card:hover { color: var(--ink); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28, 23, 23, .08); }
+.card:hover .title { color: var(--red); }
+.cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; }
+.title { font-weight: 800; font-size: 18px; line-height: 1.45; transition: color .15s; }
+.summary { font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* Phones: compact horizontal row */
+@media (max-width: 768px) {
+  .card { flex-direction: row; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; }
+  .card:hover { transform: none; box-shadow: none; }
+  .cover { width: 104px; height: 84px; aspect-ratio: auto; flex: none; border-radius: 10px; }
+  .body { padding: 0; gap: 4px; min-width: 0; }
+  .title { font-size: 15px; line-height: 1.4; }
+  .summary { display: none; }
+}

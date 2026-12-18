@@ -1,0 +1,38 @@
+<app-page-header
+  title="ჩვენს შესახებ"
+  subtitle="ქართული დასი — ოპოზიციური პოლიტიკური პარტია, რომელიც აერთიანებს მემარცხენე ეკონომიკურ ხედვას და ძლიერ ეროვნულ პოზიციას."
+  [crumbs]="[{ label: 'ჩვენს შესახებ' }]" />
+
+<section class="section">
+  <div class="container intro">
+    <div class="intro-text">
+      <div class="section-head"><h2 class="section-title">ვინ ვართ ჩვენ</h2></div>
+      <p>ქართული დასი 2007 წლის იანვარში დააარსა ჯონდი ბაღათურიამ, რომელიც მანამდე საქართველოს ლეიბორისტული პარტიის ერთ-ერთი წამყვანი აქტივისტი იყო.</p>
+      <p>პარტია მემარცხენე, ძლიერი ეროვნული მიმართულების ოპოზიციური ძალაა. ჩვენი პოლიტიკა ეფუძნება სოციალურ სამართლიანობას, ეროვნულ ინტერესებს, ქვეყნის სიმდიდრის დაცვასა და ქართულ ტრადიციებს.</p>
+      <p>[დამატებითი ტექსტი პარტიის მისიისა და მიზნების შესახებ.]</p>
+      <div class="actions">
+        <a routerLink="/program" class="btn btn-primary">ჩვენი პროგრამა</a>
+        <a href="#" class="btn btn-outline">პარტიის წესდება (PDF)</a>
+      </div>
+    </div>
+
+    <dl class="facts">
+      @for (f of facts; track f.label) {
+        <div class="fact">
+          <dt>{{ f.label }}</dt>
+          <dd>{{ f.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<app-history />
+<app-leader />
+
+<section class="cta">
+  <div class="container cta-inner">
+    <h2>გაიცანი ჩვენი გუნდი</h2>
+    <a routerLink="/team" class="btn cta-btn">გუნდი →</a>
+  </div>
+</section>

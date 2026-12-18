@@ -1,0 +1,31 @@
+<app-page-header
+  title="სიახლეები"
+  subtitle="განცხადებები, შეხვედრები, რეგიონული ღონისძიებები და ვიდეოები."
+  [crumbs]="[{ label: 'სიახლეები' }]" />
+
+<section class="section">
+  <div class="container">
+    <div class="filters" role="group" aria-label="კატეგორიის ფილტრი">
+      <button type="button" class="chip" [class.on]="active() === null" [attr.aria-pressed]="active() === null" (click)="select(null)">ყველა</button>
+      @for (c of categories; track c) {
+        <button type="button" class="chip" [class.on]="active() === c" [attr.aria-pressed]="active() === c" (click)="select(c)">{{ c }}</button>
+      }
+    </div>
+
+    <div class="grid">
+      @for (n of visible(); track n.id) {
+        <app-news-card [item]="n" />
+      } @empty {
+        <p class="empty">ამ კატეგორიაში სიახლეები ჯერ არ არის.</p>
+      }
+    </div>
+
+    @if (pageCount() > 1) {
+      <nav class="pager" aria-label="გვერდები">
+        @for (p of pages(); track p) {
+          <button type="button" [class.on]="p === page()" [attr.aria-current]="p === page() ? 'page' : null" (click)="goTo(p)">{{ p }}</button>
+        }
+      </nav>
+    }
+  </div>
+</section>

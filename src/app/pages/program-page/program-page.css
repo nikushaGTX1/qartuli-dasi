@@ -1,0 +1,38 @@
+.layout { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+.toc { flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 140px; }
+.toc nav { display: flex; flex-direction: column; border-left: 2px solid var(--line); }
+.toc nav a { padding: 10px 16px; color: var(--ink); font-weight: 600; font-size: 15px; margin-left: -2px; border-left: 2px solid transparent; }
+.toc nav a:hover { color: var(--red); border-left-color: var(--red); }
+.toc nav a span { color: var(--red); font-weight: 800; margin-right: 6px; }
+.download { align-self: flex-start; margin-top: 8px; }
+.content { flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; }
+.principle { padding: 40px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.principle:first-child { padding-top: 0; }
+.num { font-family: var(--font-serif); font-size: 48px; font-weight: 800; color: var(--red); line-height: 1; }
+.principle h2 { font-family: var(--font-serif); font-size: clamp(26px, 3vw, 34px); font-weight: 800; }
+.principle p { font-size: 17px; line-height: 1.8; color: var(--muted); max-width: 760px; }
+.principle .lead { color: var(--ink); font-size: 19px; font-weight: 600; }
+@media (max-width: 900px) { .toc { position: static; } }
+
+@media (max-width: 900px) {
+  .layout { gap: 24px; }
+  .toc { flex-basis: 100%; min-width: 0; max-width: 100%; gap: 10px; }
+  .toc .eyebrow, .download { display: none; }
+  .toc nav {
+    flex-direction: row; overflow-x: auto; gap: 8px; border-left: 0;
+    margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none;
+  }
+  .toc nav::-webkit-scrollbar { display: none; }
+  .toc nav a {
+    flex: none; margin: 0; border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 16px; font-size: 14px; white-space: nowrap;
+  }
+  .toc nav a:hover { border-color: var(--red); }
+}
+@media (max-width: 768px) {
+  .principle { padding: 32px 0; gap: 10px; }
+  .num { font-size: 38px; }
+  .principle h2 { font-size: 24px; }
+  .principle .lead { font-size: 17px; }
+  .principle p { font-size: 15px; }
+}

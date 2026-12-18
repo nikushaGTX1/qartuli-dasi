@@ -1,0 +1,33 @@
+<app-page-header
+  title="ჩვენი პროგრამა"
+  subtitle="ქართული დასის პოლიტიკა ოთხ ძირითად პრინციპს ეფუძნება — სამართლიან ეკონომიკას, ეროვნულ ინტერესებს, ქვეყნის სიმდიდრის დაცვასა და ქართულ ტრადიციებს."
+  [crumbs]="[{ label: 'პროგრამა' }]" />
+
+<section class="section">
+  <div class="container layout">
+    <aside class="toc">
+      <span class="eyebrow">შინაარსი</span>
+      <nav aria-label="პროგრამის შინაარსი">
+        @for (p of principles; track p.id; let i = $index) {
+          <a routerLink="/program" [fragment]="p.id"><span>{{ number(i) }}</span> {{ p.title }}</a>
+        }
+      </nav>
+      <a href="#" class="btn btn-primary download">ჩამოტვირთე PDF</a>
+    </aside>
+
+    <div class="content">
+      @for (p of principles; track p.id; let i = $index) {
+        <article class="principle" [id]="p.id">
+          <span class="num">{{ number(i) }}</span>
+          <h2>{{ p.title }}</h2>
+          <p class="lead">{{ p.text }}</p>
+          @for (d of p.details; track $index) {
+            <p>{{ d }}</p>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-join-form />

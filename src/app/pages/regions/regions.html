@@ -1,0 +1,24 @@
+<app-page-header
+  title="რეგიონები"
+  subtitle="იპოვე ქართული დასის ოფისი შენს რეგიონში და შემოგვიერთდი ადგილზე."
+  [crumbs]="[{ label: 'რეგიონები' }]" />
+
+<section class="section">
+  <div class="container">
+    <ul class="grid">
+      @for (r of regions; track r.region) {
+        <li class="office">
+          <span class="pin" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <h2>{{ r.region }}</h2>
+          <span class="center">{{ r.center }}</span>
+          <span class="line">{{ r.address }}</span>
+          <span class="line">{{ r.phone }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-join-form />

@@ -1,0 +1,57 @@
+<section class="join" id="join">
+  <div class="container join-inner">
+    <div class="join-text">
+      <h2>გახდი ქართული დასის წევრი</h2>
+      <p>შემოუერთდი ქართულ დასს — მიიღე მონაწილეობა ადგილობრივ შეხვედრებში, პარტიის საქმიანობასა და არჩევნებში. შეავსე ფორმა და ჩვენ დაგიკავშირდებით.</p>
+    </div>
+
+    <div class="join-card">
+      @if (submitted()) {
+        <div class="success" role="status">
+          <strong>გმადლობთ!</strong>
+          <p>თქვენი განაცხადი მიღებულია. მალე დაგიკავშირდებით.</p>
+          <button type="button" class="btn btn-outline" (click)="submitted.set(false)">ახალი განაცხადი</button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field">
+            <label for="firstName">სახელი</label>
+            <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name" [attr.aria-invalid]="showError('firstName')">
+            @if (showError('firstName')) { <span class="error">შეიყვანეთ სახელი</span> }
+          </div>
+
+          <div class="field">
+            <label for="lastName">გვარი</label>
+            <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name" [attr.aria-invalid]="showError('lastName')">
+            @if (showError('lastName')) { <span class="error">შეიყვანეთ გვარი</span> }
+          </div>
+
+          <div class="field">
+            <label for="phone">ტელეფონი</label>
+            <input id="phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="5XX XX XX XX" [attr.aria-invalid]="showError('phone')">
+            @if (showError('phone')) { <span class="error">შეიყვანეთ სწორი ნომერი</span> }
+          </div>
+
+          <div class="field">
+            <label for="region">რეგიონი</label>
+            <select id="region" formControlName="region" [attr.aria-invalid]="showError('region')">
+              <option value="" disabled>აირჩიეთ რეგიონი</option>
+              @for (r of regions; track r) { <option [value]="r">{{ r }}</option> }
+            </select>
+            @if (showError('region')) { <span class="error">აირჩიეთ რეგიონი</span> }
+          </div>
+
+          <div class="field full consent">
+            <label>
+              <input type="checkbox" formControlName="consent">
+              ვეთანხმები პერსონალური მონაცემების დამუშავებას
+            </label>
+            @if (showError('consent')) { <span class="error">აუცილებელია თანხმობა</span> }
+          </div>
+
+          <button type="submit" class="submit full">გაწევრიანება</button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

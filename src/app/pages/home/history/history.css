@@ -1,0 +1,36 @@
+.head { margin-bottom: 48px; }
+
+.timeline {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px;
+  position: relative;
+}
+.timeline::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 9px;
+  height: 2px; background: var(--line);
+}
+.milestone { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 36px; }
+.dot {
+  position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--white); border: 4px solid var(--red);
+}
+.date { font-size: 13px; font-weight: 800; color: var(--red); letter-spacing: .06em; }
+.milestone h3 { font-size: 18px; font-weight: 800; line-height: 1.4; }
+.milestone p { font-size: 15px; line-height: 1.65; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .timeline { grid-template-columns: 1fr; gap: 32px; padding-left: 36px; }
+  .timeline::before { left: 9px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .milestone { padding-top: 0; }
+  .dot { left: -36px; }
+}
+
+@media (max-width: 768px) {
+  .head { margin-bottom: 28px; }
+  .timeline { gap: 24px; padding-left: 32px; }
+  .dot { left: -32px; width: 18px; height: 18px; }
+  .timeline::before { left: 8px; }
+  .milestone { gap: 6px; }
+  .milestone h3 { font-size: 17px; }
+  .milestone p { font-size: 14px; }
+}

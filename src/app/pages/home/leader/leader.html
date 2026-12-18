@@ -1,0 +1,17 @@
+<section class="section">
+  <div class="container leader">
+    @if (chairman.photo) {
+      <img [src]="chairman.photo" [alt]="chairman.name" class="portrait">
+    } @else {
+      <!-- Add the official photo as CHAIRMAN.photo in core/site-data.ts -->
+      <div class="portrait photo-placeholder">თავმჯდომარის პორტრეტი</div>
+    }
+
+    <div class="leader-text">
+      <span class="eyebrow">პარტიის თავმჯდომარე</span>
+      <h2 class="leader-name">{{ chairman.name }}</h2>
+      <p class="bio">{{ chairman.role }}. {{ chairman.bio }}</p>
+      <a routerLink="/team" class="btn btn-outline">გაიცანი გუნდი →</a>
+    </div>
+  </div>
+</section>

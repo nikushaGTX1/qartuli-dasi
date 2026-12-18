@@ -1,0 +1,26 @@
+<section class="hero">
+  <div class="stars" aria-hidden="true">
+    @for (s of stars; track $index) {
+      <svg [attr.width]="s.size" [attr.height]="s.size" viewBox="0 0 24 24" [style.left]="s.left" [style.top]="s.top">
+        <polygon fill="currentColor" [attr.points]="starPoints" />
+      </svg>
+    }
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="hero-eyebrow">პოლიტიკური პარტია · დაარსდა 2007 წლის იანვარში</span>
+      <h1>სოციალური სამართლიანობა და ეროვნული ინტერესები</h1>
+      <p>ქართული დასი — ოპოზიციური პოლიტიკური პარტია, რომელიც 2007 წელს ჯონდი ბაღათურიამ დააარსა. ჩვენ ვაერთიანებთ მემარცხენე ეკონომიკურ ხედვას და ძლიერ ეროვნულ პოზიციას.</p>
+      <div class="hero-actions">
+        <a routerLink="/join" class="btn hero-btn-light">შემოგვიერთდი</a>
+        <a routerLink="/program" class="btn hero-btn-ghost">ჩვენი პროგრამა →</a>
+      </div>
+    </div>
+
+    <!-- Swap for a real photo later, e.g. images/hero.jpg -->
+    <div class="hero-photo">
+      <img src="images/hero.png" alt="ქართული დასის ემბლემა" width="1000" height="800">
+    </div>
+  </div>
+</section>

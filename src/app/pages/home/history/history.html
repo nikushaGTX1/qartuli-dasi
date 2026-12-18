@@ -1,0 +1,18 @@
+<section class="section" id="history">
+  <div class="container">
+    <div class="section-head head">
+      <h2 class="section-title">ჩვენი ისტორია</h2>
+    </div>
+
+    <ol class="timeline">
+      @for (m of milestones; track m.date) {
+        <li class="milestone">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="date">{{ m.date }}</span>
+          <h3>{{ m.title }}</h3>
+          <p>{{ m.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

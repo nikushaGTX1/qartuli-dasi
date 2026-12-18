@@ -1,0 +1,41 @@
+<section class="section" id="news">
+  <div class="container">
+    <div class="news-head">
+      <div class="section-head">
+        <h2 class="section-title">სიახლეები</h2>
+      </div>
+      <a routerLink="/news" class="all-link">ყველა სიახლე →</a>
+    </div>
+
+    <div class="news-layout">
+      <a [routerLink]="['/news', featured.id]" class="featured">
+        @if (featured.image) {
+          <img [src]="featured.image" alt="" class="featured-img">
+        } @else {
+          <div class="featured-img photo-placeholder">მთავარი სიახლის ფოტო</div>
+        }
+        <span class="eyebrow">{{ featured.category }} · {{ featured.date }}</span>
+        <h3>{{ featured.title }}</h3>
+        <p>{{ featured.summary }}</p>
+      </a>
+
+      <ul class="latest">
+        @for (item of latest; track item.id) {
+          <li>
+            <a [routerLink]="['/news', item.id]" class="latest-item">
+              @if (item.image) {
+                <img [src]="item.image" alt="" class="thumb">
+              } @else {
+                <div class="thumb photo-placeholder">ფოტო</div>
+              }
+              <span class="latest-text">
+                <span class="eyebrow small">{{ item.category }} · {{ item.date }}</span>
+                <span class="latest-title">{{ item.title }}</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="logo.png" alt="ქართული დასის ლოგო" width="56" height="56">
+          <span class="brand-name">ქართული დასი</span>
+        </div>
+        <p>[მისამართი, თბილისი]<br>[ტელეფონი] · [ელფოსტა]</p>
+      </div>
+
+      @for (col of columns; track col.title) {
+        <div class="footer-col">
+          <span class="footer-title">{{ col.title }}</span>
+          @for (link of col.links; track link.label) {
+            <a [routerLink]="link.path">{{ link.label }}</a>
+          }
+        </div>
+      }
+
+      <form class="newsletter" (submit)="subscribe($event)">
+        <label for="newsletter-email" class="footer-title">გამოიწერე სიახლეები</label>
+        @if (newsletterSent) {
+          <p class="sent">გმადლობთ! თქვენ გამოიწერეთ სიახლეები.</p>
+        } @else {
+          <div class="newsletter-row">
+            <input name="email" id="newsletter-email" type="email" placeholder="ელფოსტა" autocomplete="email" required>
+            <button type="submit">გამოწერა</button>
+          </div>
+        }
+      </form>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {{ year }} ქართული დასი. ყველა უფლება დაცულია.</span>
+      <span class="legal">
+        <a href="#">კონფიდენციალურობა</a>
+        <a href="#">შემოწირულობის წესები</a>
+      </span>
+    </div>
+  </div>
+</footer>
