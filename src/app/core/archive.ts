@@ -18,15 +18,6 @@ export interface ArchiveVideo {
   youtube: string;
 }
 
-// Placeholder texts in all three languages — delete once real videos are added.
-const P = {
-  title: { ka: '[ვიდეოს სათაური]', en: '[Video title]', ru: '[Название видео]' },
-  show: { ka: '[გადაცემა]', en: '[TV show]', ru: '[Передача]' },
-  channel: { ka: '[არხი]', en: '[Channel]', ru: '[Канал]' },
-  date: { ka: '[თარიღი]', en: '[Date]', ru: '[Дата]' },
-};
-const placeholder = (kind: VideoKind): ArchiveVideo => ({ ...P, kind, youtube: '' });
-
 /**
  * TV appearances archive — the newest first.
  * Example of a real entry:
@@ -38,15 +29,18 @@ const placeholder = (kind: VideoKind): ArchiveVideo => ({ ...P, kind, youtube: '
  * },
  */
 export const ARCHIVE: ArchiveVideo[] = [
-  placeholder('interview'),
-  placeholder('debate'),
-  placeholder('speech'),
-  placeholder('interview'),
-  placeholder('report'),
-  placeholder('interview'),
-  placeholder('debate'),
-  placeholder('speech'),
-  placeholder('interview'),
+  {
+    title: {
+      ka: 'ჯონდი ბაღათურია პოლიტიკაში დაბრუნდა',
+      en: 'Jondi Bagaturia returns to politics',
+      ru: 'Джонди Багатурия вернулся в политику',
+    },
+    show: '',
+    channel: 'MULTIMEDIA GE',
+    date: '',
+    kind: 'report',
+    youtube: 'https://www.youtube.com/watch?v=U9pT8GGKF4A',
+  },
 ];
 
 /** Pulls the 11-character video ID out of any YouTube link (or returns the ID itself). */
