@@ -9,18 +9,18 @@
 
   <div class="container hero-inner">
     <div class="hero-text">
-      <span class="hero-eyebrow">პოლიტიკური პარტია · დაარსდა 2007 წლის იანვარში</span>
-      <h1>სოციალური სამართლიანობა და ეროვნული ინტერესები</h1>
-      <p>ქართული დასი — ოპოზიციური პოლიტიკური პარტია, რომელიც 2007 წელს ჯონდი ბაღათურიამ დააარსა. ჩვენ ვაერთიანებთ მემარცხენე ეკონომიკურ ხედვას და ძლიერ ეროვნულ პოზიციას.</p>
+      <span class="hero-eyebrow">{{ t().hero.eyebrow }}</span>
+      <h1>{{ t().hero.title }}</h1>
+      <p>{{ t().hero.text }}</p>
       <div class="hero-actions">
-        <a routerLink="/join" class="btn hero-btn-light">შემოგვიერთდი</a>
-        <a routerLink="/program" class="btn hero-btn-ghost">ჩვენი პროგრამა →</a>
+        <a routerLink="/join" class="btn hero-btn-light">{{ t().hero.primary }}</a>
+        <a routerLink="/program" class="btn hero-btn-ghost">{{ t().hero.secondary }}</a>
       </div>
     </div>
 
     <!-- Swap for a real photo later, e.g. images/hero.jpg -->
     <div class="hero-photo">
-      <img src="images/hero.png" alt="ქართული დასის ემბლემა" width="1000" height="800">
+      <img src="images/hero.png" [alt]="t().hero.imageAlt" width="1000" height="800">
     </div>
   </div>
 </section>

@@ -10,20 +10,20 @@ import { Regions } from './pages/regions/regions';
 import { Contact } from './pages/contact/contact';
 import { Join } from './pages/join/join';
 import { NotFound } from './pages/not-found/not-found';
-
-const site = 'ქართული დასი';
+import { Archive } from './pages/archive/archive';
 
 const routes: Routes = [
-  { path: '', component: Home, title: site },
-  { path: 'about', component: About, title: `ჩვენს შესახებ — ${site}` },
-  { path: 'program', component: ProgramPage, title: `პროგრამა — ${site}` },
-  { path: 'news', component: NewsList, title: `სიახლეები — ${site}` },
-  { path: 'news/:id', component: NewsDetail, title: `სიახლე — ${site}` },
-  { path: 'team', component: Team, title: `გუნდი — ${site}` },
-  { path: 'regions', component: Regions, title: `რეგიონები — ${site}` },
-  { path: 'contact', component: Contact, title: `კონტაქტი — ${site}` },
-  { path: 'join', component: Join, title: `გაწევრიანება — ${site}` },
-  { path: '**', component: NotFound, title: `გვერდი ვერ მოიძებნა — ${site}` },
+  { path: '', component: Home, data: { titleKey: 'home' } },
+  { path: 'about', component: About, data: { titleKey: 'about' } },
+  { path: 'program', component: ProgramPage, data: { titleKey: 'program' } },
+  { path: 'news', component: NewsList, data: { titleKey: 'news' } },
+  { path: 'news/:id', component: NewsDetail, data: { titleKey: 'newsItem' } },
+  { path: 'archive', component: Archive, data: { titleKey: 'archive' } },
+  { path: 'team', component: Team, data: { titleKey: 'team' } },
+  { path: 'regions', component: Regions, data: { titleKey: 'regions' } },
+  { path: 'contact', component: Contact, data: { titleKey: 'contact' } },
+  { path: 'join', component: Join, data: { titleKey: 'join' } },
+  { path: '**', component: NotFound, data: { titleKey: 'notFound' } },
 ];
 
 @NgModule({

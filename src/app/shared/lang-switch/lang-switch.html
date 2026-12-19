@@ -1,0 +1,11 @@
+<div [class]="'langs ' + variant()" role="group" [attr.aria-label]="i18n.dict().common.language">
+  @for (l of i18n.languages; track l.code) {
+    <button
+      type="button"
+      [class.active]="i18n.lang() === l.code"
+      [attr.aria-pressed]="i18n.lang() === l.code"
+      [attr.lang]="l.code"
+      [attr.title]="l.name"
+      (click)="i18n.setLang(l.code)">{{ l.short }}</button>
+  }
+</div>

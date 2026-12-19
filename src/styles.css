@@ -8,8 +8,9 @@
   --bg-alt: #f6f2f1;
   --line: #e6dedc;
   --white: #ffffff;
-  --font-sans: 'Noto Sans Georgian', system-ui, sans-serif;
-  --font-serif: 'Noto Serif Georgian', Georgia, serif;
+  /* Georgian font first; Noto Sans / Noto Serif supply Cyrillic for Russian */
+  --font-sans: 'Noto Sans Georgian', 'Noto Sans', system-ui, sans-serif;
+  --font-serif: 'Noto Serif Georgian', 'Noto Serif', Georgia, serif;
   --radius: 4px;
   --container: 1240px;
 }
@@ -125,3 +126,12 @@ body.menu-open { overflow: hidden; }
   .btn { min-height: 50px; border-radius: 10px; }
   .eyebrow { font-size: 12px; }
 }
+
+/* Until a real photo is added: party logo on a soft background */
+.logo-placeholder { background: radial-gradient(circle at 50% 40%, #fff 0, var(--bg-alt) 70%); }
+.logo-placeholder img { width: 46%; max-width: 200px; height: auto; opacity: .9; }
+@media (max-width: 768px) { .logo-placeholder img { width: 62%; } }
+
+/* Chairman portrait: <picture> wrapper must not change the layout of the img inside */
+.portrait-wrap, .chair-photo-wrap { display: contents; }
+.portrait, .chair-photo { object-position: 42% 20%; height: auto; }

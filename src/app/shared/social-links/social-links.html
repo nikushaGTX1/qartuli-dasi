@@ -1,0 +1,14 @@
+<ul [class]="'social ' + variant()">
+  @for (s of links; track s.name) {
+    <li>
+      <a [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="s.name + ' (' + t().common.newWindow + ')'" [class]="'link ' + s.icon">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path [attr.d]="s.path" /></svg>
+        </span>
+        @if (variant() === 'cards') {
+          <span class="name">{{ s.name }}</span>
+        }
+      </a>
+    </li>
+  }
+</ul>

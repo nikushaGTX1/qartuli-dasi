@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { NewsCategory } from '../../core/models';
 import { NewsService } from '../../core/news.service';
+import { I18n } from '../../core/i18n/i18n.service';
 
 const PAGE_SIZE = 6;
 
@@ -12,6 +13,7 @@ const PAGE_SIZE = 6;
 })
 export class NewsList {
   private readonly news = inject(NewsService);
+  readonly t = inject(I18n).dict;
 
   readonly categories = this.news.categories;
   readonly active = signal<NewsCategory | null>(null);

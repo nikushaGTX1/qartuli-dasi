@@ -1,20 +1,20 @@
 <section class="section program">
   <div class="container">
     <div class="section-head intro">
-      <h2 class="section-title">ჩვენი პროგრამა</h2>
-      <p>ქართული დასის პოლიტიკა ოთხ ძირითად პრინციპს ეფუძნება — სამართლიან ეკონომიკას, ეროვნულ ინტერესებს, ქვეყნის სიმდიდრის დაცვასა და ქართულ ტრადიციებს.</p>
+      <h2 class="section-title">{{ t().program.title }}</h2>
+      <p>{{ t().program.intro }}</p>
     </div>
 
     <div class="cards">
-      @for (p of priorities; track p.title; let i = $index) {
+      @for (p of t().program.principles; track p.id; let i = $index) {
         <a routerLink="/program" [fragment]="p.id" class="card">
           <span class="num">{{ number(i) }}</span>
           <span class="card-title">{{ p.title }}</span>
           <span class="card-text">{{ p.text }}</span>
-          <span class="more">ვრცლად →</span>
+          <span class="more">{{ t().common.more }}</span>
         </a>
       }
     </div>
-    <p class="swipe-hint" aria-hidden="true">გადაფურცლე →</p>
+    <p class="swipe-hint" aria-hidden="true">{{ t().common.swipe }}</p>
   </div>
 </section>

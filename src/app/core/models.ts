@@ -1,4 +1,4 @@
-export type NewsCategory = 'განცხადება' | 'შეხვედრა' | 'რეგიონები' | 'ვიდეო';
+export type NewsCategory = 'statement' | 'meeting' | 'regions' | 'video';
 
 export interface NewsItem {
   id: number;
@@ -11,24 +11,8 @@ export interface NewsItem {
   image: string;
 }
 
-export interface Principle {
-  id: string;
-  title: string;
-  text: string;
-  /** Longer explanation for the program page, one string per paragraph. */
-  details: string[];
-}
-
-export interface TeamMember {
+export interface SocialLink {
   name: string;
-  role: string;
-  bio?: string;
-  photo?: string;
-}
-
-export interface RegionOffice {
-  region: string;
-  center: string;
-  address: string;
-  phone: string;
+  url: string;
+  icon: 'facebook' | 'instagram' | 'youtube' | 'tiktok';
 }

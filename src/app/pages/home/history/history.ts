@@ -1,11 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { I18n } from '../../../core/i18n/i18n.service';
 
-export interface Milestone {
-  date: string;
-  title: string;
-  text: string;
-}
-
+/** Texts live in core/i18n (history.items). */
 @Component({
   selector: 'app-history',
   templateUrl: './history.html',
@@ -13,31 +9,5 @@ export interface Milestone {
   standalone: false,
 })
 export class History {
-  readonly milestones: Milestone[] = [
-    {
-      date: '2006 დეკემბერი',
-      title: 'ახალი გზის დასაწყისი',
-      text: 'ლეიბორისტული პარტიის ერთ-ერთი წამყვანი აქტივისტი, ჯონდი ბაღათურია, საკუთარი პოლიტიკური ძალის შექმნას იწყებს.',
-    },
-    {
-      date: '2007 იანვარი',
-      title: 'დაარსდა ქართული დასი',
-      text: 'იქმნება მემარცხენე, ძლიერი ეროვნული მიმართულების ოპოზიციური პარტია ჯონდი ბაღათურიას თავმჯდომარეობით.',
-    },
-    {
-      date: '2007 ნოემბერი',
-      title: 'გაერთიანებული ოპოზიცია',
-      text: 'ქართული დასი უერთდება გაერთიანებულ ოპოზიციას (გაერთიანებული ეროვნული საბჭო).',
-    },
-    {
-      date: '2008',
-      title: 'პარლამენტში',
-      text: 'საპარლამენტო არჩევნებში ჯონდი ბაღათურია პარლამენტის წევრად აირჩიეს. პარტია მალევე გამოეყო ალიანსს, რადგან პარლამენტის ბოიკოტის ტაქტიკას არ ეთანხმებოდა.',
-    },
-    {
-      date: '2012 წლიდან',
-      title: 'დამოუკიდებელი გზა',
-      text: 'ქართული დასი საპარლამენტო არჩევნებში დამოუკიდებლად მონაწილეობს.',
-    },
-  ];
+  readonly t = inject(I18n).dict;
 }

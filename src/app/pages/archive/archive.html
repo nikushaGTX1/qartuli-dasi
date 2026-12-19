@@ -1,0 +1,67 @@
+<app-page-header
+  [title]="t().archive.title"
+  [subtitle]="t().archive.subtitle"
+  [crumbs]="[{ label: t().archive.crumb }]" />
+
+<section class="section">
+  <div class="container">
+    <div class="filters" role="group" [attr.aria-label]="t().archive.filterLabel">
+      <button type="button" class="chip" [class.on]="active() === null" [attr.aria-pressed]="active() === null" (click)="select(null)">{{ t().common.all }}</button>
+      @for (k of kinds; track k) {
+        <button type="button" class="chip" [class.on]="active() === k" [attr.aria-pressed]="active() === k" (click)="select(k)">{{ t().archive.kinds[k] }}</button>
+      }
+    </div>
+
+    <ul class="grid">
+      @for (v of visible(); track $index) {
+        <li>
+          <button type="button" class="video" (click)="open(v)" [attr.aria-label]="t().archive.play + ': ' + v.title">
+            <span class="thumb">
+              <img [src]="v.thumb" alt="" loading="lazy">
+              <span class="play" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </span>
+              <span class="kind">{{ t().archive.kinds[v.kind] }}</span>
+            </span>
+            <span class="meta">
+              <span class="source">{{ v.channel }} · {{ v.show }}</span>
+              <span class="title">{{ v.title }}</span>
+              <span class="date">{{ v.date }}</span>
+            </span>
+          </button>
+        </li>
+      } @empty {
+        <li class="empty">{{ t().archive.empty }}</li>
+      }
+    </ul>
+
+    @if (hasMore()) {
+      <div class="more">
+        <button type="button" class="btn btn-outline" (click)="more()">{{ t().archive.more }}</button>
+      </div>
+    }
+  </div>
+</section>
+
+@if (playing(); as v) {
+  <div class="player-backdrop" (click)="close()">
+    <div class="player" role="dialog" aria-modal="true" [attr.aria-label]="v.title" (click)="$event.stopPropagation()">
+      <div class="player-head">
+        <div>
+          <span class="source">{{ v.channel }} · {{ v.show }} · {{ v.date }}</span>
+          <h2>{{ v.title }}</h2>
+        </div>
+        <button type="button" class="close" (click)="close()" [attr.aria-label]="t().common.close">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="frame">
+        @if (playerUrl(); as url) {
+          <iframe [src]="url" [title]="v.title" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        } @else {
+          <div class="soon">{{ t().archive.soon }}</div>
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { CHAIRMAN } from '../../../core/site-data';
+import { Component, inject } from '@angular/core';
+import { CHAIRMAN_PHOTO, CHAIRMAN_PHOTO_FACE } from '../../../core/site-data';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-leader',
@@ -8,5 +9,7 @@ import { CHAIRMAN } from '../../../core/site-data';
   standalone: false,
 })
 export class Leader {
-  readonly chairman = CHAIRMAN;
+  readonly t = inject(I18n).dict;
+  readonly photo = CHAIRMAN_PHOTO;
+  readonly face = CHAIRMAN_PHOTO_FACE;
 }

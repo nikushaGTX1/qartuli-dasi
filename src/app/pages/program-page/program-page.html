@@ -1,29 +1,27 @@
 <app-page-header
-  title="ჩვენი პროგრამა"
-  subtitle="ქართული დასის პოლიტიკა ოთხ ძირითად პრინციპს ეფუძნება — სამართლიან ეკონომიკას, ეროვნულ ინტერესებს, ქვეყნის სიმდიდრის დაცვასა და ქართულ ტრადიციებს."
-  [crumbs]="[{ label: 'პროგრამა' }]" />
+  [title]="t().program.title"
+  [subtitle]="t().program.intro"
+  [crumbs]="[{ label: t().nav.program }]" />
 
 <section class="section">
   <div class="container layout">
     <aside class="toc">
-      <span class="eyebrow">შინაარსი</span>
-      <nav aria-label="პროგრამის შინაარსი">
-        @for (p of principles; track p.id; let i = $index) {
+      <span class="eyebrow">{{ t().program.toc }}</span>
+      <nav [attr.aria-label]="t().program.tocLabel">
+        @for (p of t().program.principles; track p.id; let i = $index) {
           <a routerLink="/program" [fragment]="p.id"><span>{{ number(i) }}</span> {{ p.title }}</a>
         }
       </nav>
-      <a href="#" class="btn btn-primary download">ჩამოტვირთე PDF</a>
+      <a href="#" class="btn btn-primary download">{{ t().program.pdf }}</a>
     </aside>
 
     <div class="content">
-      @for (p of principles; track p.id; let i = $index) {
+      @for (p of t().program.principles; track p.id; let i = $index) {
         <article class="principle" [id]="p.id">
           <span class="num">{{ number(i) }}</span>
           <h2>{{ p.title }}</h2>
           <p class="lead">{{ p.text }}</p>
-          @for (d of p.details; track $index) {
-            <p>{{ d }}</p>
-          }
+          <p>{{ t().program.details }}</p>
         </article>
       }
     </div>

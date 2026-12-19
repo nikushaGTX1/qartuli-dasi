@@ -1,0 +1,58 @@
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.chip { min-height: 44px; padding: 0 20px; border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 999px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.chip:hover { border-color: var(--red); color: var(--red); }
+.chip.on { background: var(--red); border-color: var(--red); color: var(--white); }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px 24px; }
+.video { display: flex; flex-direction: column; gap: 14px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink); font: inherit; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--ink); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0, 0, 0, .45)); }
+.play {
+  position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%; background: var(--white); color: var(--red);
+  display: flex; align-items: center; justify-content: center; padding-left: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3); transition: transform .2s ease;
+}
+.kind { position: absolute; left: 12px; bottom: 12px; z-index: 1; background: rgba(255, 255, 255, .95); color: var(--red); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.video:hover .thumb img { transform: scale(1.04); }
+.video:hover .play { transform: translate(-50%, -50%) scale(1.08); }
+.video:hover .title { color: var(--red); }
+.meta { display: flex; flex-direction: column; gap: 6px; }
+.source { font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .03em; }
+.title { font-size: 18px; font-weight: 800; line-height: 1.4; transition: color .15s; }
+.date { font-size: 14px; color: var(--muted); }
+.empty { color: var(--muted); }
+.more { display: flex; justify-content: center; margin-top: 48px; }
+
+/* player window */
+.player-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: rgba(16, 10, 10, .94);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  animation: fade .2s ease;
+}
+.player { width: min(1100px, 100%, calc((100vh - 170px) * 16 / 9)); max-height: 100%; color: var(--white); display: flex; flex-direction: column; gap: 16px; }
+.player-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.player-head .source { color: #f3a7ae; }
+.player-head h2 { font-family: var(--font-serif); font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; margin-top: 4px; }
+.close { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.close:hover { background: var(--red); }
+.frame { aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+.frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.soon { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #cdbfc0; }
+@keyframes fade { from { opacity: 0; } }
+
+@media (max-width: 768px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 20px; padding: 0 20px 4px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { flex: none; min-height: 40px; padding: 0 16px; font-size: 14px; }
+  .grid { grid-template-columns: 1fr; gap: 24px; }
+  .play { width: 56px; height: 56px; }
+  .title { font-size: 16px; }
+  .player-backdrop { padding: 12px; align-items: center; }
+  .frame { border-radius: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-backdrop { animation: none; }
+  .thumb img, .play { transition: none; }
+}

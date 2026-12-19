@@ -1,8 +1,8 @@
 <section class="page-header">
   <div class="container">
-    <nav aria-label="ნავიგაციის ბილიკი">
+    <nav [attr.aria-label]="t().common.breadcrumb">
       <ol class="crumbs">
-        <li><a routerLink="/">მთავარი</a></li>
+        <li><a routerLink="/">{{ t().common.home }}</a></li>
         @for (c of crumbs(); track c.label; let last = $last) {
           <li>
             @if (c.link && !last) {

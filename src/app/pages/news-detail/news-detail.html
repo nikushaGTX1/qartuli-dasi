@@ -1,10 +1,10 @@
 @if (article(); as a) {
-  <app-page-header [title]="a.title" [crumbs]="[{ label: 'სიახლეები', link: '/news' }, { label: a.title }]" />
+  <app-page-header [title]="a.title" [crumbs]="[{ label: t().news.title, link: '/news' }, { label: a.title }]" />
 
   <section class="section">
     <div class="container layout">
       <article class="article">
-        <span class="eyebrow">{{ a.category }} · {{ a.date }}</span>
+        <span class="eyebrow">{{ t().news.categories[a.category] }} · {{ a.date }}</span>
         <img [src]="a.image" alt="" class="cover">
         <p class="lead">{{ a.summary }}</p>
         @for (p of a.body; track $index) {
@@ -12,27 +12,27 @@
         }
 
         <div class="share">
-          <span>გააზიარე:</span>
+          <span>{{ t().news.share }}</span>
           <a [href]="shareUrl('facebook')" target="_blank" rel="noopener" class="share-btn">Facebook</a>
           <a [href]="shareUrl('x')" target="_blank" rel="noopener" class="share-btn">X</a>
-          <button type="button" class="share-btn" (click)="copyLink()">{{ copied ? 'დაკოპირდა ✓' : 'ბმულის კოპირება' }}</button>
+          <button type="button" class="share-btn" (click)="copyLink()">{{ copied ? t().news.copied : t().news.copy }}</button>
         </div>
       </article>
 
       <aside class="related">
-        <h2>სხვა სიახლეები</h2>
+        <h2>{{ t().news.related }}</h2>
         @for (r of related(); track r.id) {
           <app-news-card [item]="r" />
         }
-        <a routerLink="/news" class="btn btn-outline">ყველა სიახლე →</a>
+        <a routerLink="/news" class="btn btn-outline">{{ t().news.all }}</a>
       </aside>
     </div>
   </section>
 } @else {
-  <app-page-header title="სიახლე ვერ მოიძებნა" [crumbs]="[{ label: 'სიახლეები', link: '/news' }, { label: 'ვერ მოიძებნა' }]" />
+  <app-page-header [title]="t().news.notFound" [crumbs]="[{ label: t().news.title, link: '/news' }, { label: t().news.notFoundCrumb }]" />
   <section class="section">
     <div class="container">
-      <a routerLink="/news" class="btn btn-primary">დაბრუნდი სიახლეებზე</a>
+      <a routerLink="/news" class="btn btn-primary">{{ t().news.back }}</a>
     </div>
   </section>
 }

@@ -1,55 +1,55 @@
 <section class="join" id="join">
   <div class="container join-inner">
     <div class="join-text">
-      <h2>გახდი ქართული დასის წევრი</h2>
-      <p>შემოუერთდი ქართულ დასს — მიიღე მონაწილეობა ადგილობრივ შეხვედრებში, პარტიის საქმიანობასა და არჩევნებში. შეავსე ფორმა და ჩვენ დაგიკავშირდებით.</p>
+      <h2>{{ t().join.title }}</h2>
+      <p>{{ t().join.text }}</p>
     </div>
 
     <div class="join-card">
       @if (submitted()) {
         <div class="success" role="status">
-          <strong>გმადლობთ!</strong>
-          <p>თქვენი განაცხადი მიღებულია. მალე დაგიკავშირდებით.</p>
-          <button type="button" class="btn btn-outline" (click)="submitted.set(false)">ახალი განაცხადი</button>
+          <strong>{{ t().join.thanks }}</strong>
+          <p>{{ t().join.received }}</p>
+          <button type="button" class="btn btn-outline" (click)="submitted.set(false)">{{ t().join.again }}</button>
         </div>
       } @else {
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="field">
-            <label for="firstName">სახელი</label>
+            <label for="firstName">{{ t().join.firstName }}</label>
             <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name" [attr.aria-invalid]="showError('firstName')">
-            @if (showError('firstName')) { <span class="error">შეიყვანეთ სახელი</span> }
+            @if (showError('firstName')) { <span class="error">{{ t().join.errors.firstName }}</span> }
           </div>
 
           <div class="field">
-            <label for="lastName">გვარი</label>
+            <label for="lastName">{{ t().join.lastName }}</label>
             <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name" [attr.aria-invalid]="showError('lastName')">
-            @if (showError('lastName')) { <span class="error">შეიყვანეთ გვარი</span> }
+            @if (showError('lastName')) { <span class="error">{{ t().join.errors.lastName }}</span> }
           </div>
 
           <div class="field">
-            <label for="phone">ტელეფონი</label>
+            <label for="phone">{{ t().join.phone }}</label>
             <input id="phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="5XX XX XX XX" [attr.aria-invalid]="showError('phone')">
-            @if (showError('phone')) { <span class="error">შეიყვანეთ სწორი ნომერი</span> }
+            @if (showError('phone')) { <span class="error">{{ t().join.errors.phone }}</span> }
           </div>
 
           <div class="field">
-            <label for="region">რეგიონი</label>
+            <label for="region">{{ t().join.region }}</label>
             <select id="region" formControlName="region" [attr.aria-invalid]="showError('region')">
-              <option value="" disabled>აირჩიეთ რეგიონი</option>
-              @for (r of regions; track r) { <option [value]="r">{{ r }}</option> }
+              <option value="" disabled>{{ t().join.regionPick }}</option>
+              @for (r of t().regions.list; track $index) { <option [value]="r.region">{{ r.region }}</option> }
             </select>
-            @if (showError('region')) { <span class="error">აირჩიეთ რეგიონი</span> }
+            @if (showError('region')) { <span class="error">{{ t().join.errors.region }}</span> }
           </div>
 
           <div class="field full consent">
             <label>
               <input type="checkbox" formControlName="consent">
-              ვეთანხმები პერსონალური მონაცემების დამუშავებას
+              {{ t().join.consent }}
             </label>
-            @if (showError('consent')) { <span class="error">აუცილებელია თანხმობა</span> }
+            @if (showError('consent')) { <span class="error">{{ t().join.errors.consent }}</span> }
           </div>
 
-          <button type="submit" class="submit full">გაწევრიანება</button>
+          <button type="submit" class="submit full">{{ t().join.submit }}</button>
         </form>
       }
     </div>

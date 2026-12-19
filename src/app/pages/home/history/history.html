@@ -1,11 +1,11 @@
 <section class="section" id="history">
   <div class="container">
     <div class="section-head head">
-      <h2 class="section-title">ჩვენი ისტორია</h2>
+      <h2 class="section-title">{{ t().history.title }}</h2>
     </div>
 
     <ol class="timeline">
-      @for (m of milestones; track m.date) {
+      @for (m of t().history.items; track $index) {
         <li class="milestone">
           <span class="dot" aria-hidden="true"></span>
           <span class="date">{{ m.date }}</span>

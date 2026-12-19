@@ -1,57 +1,62 @@
 <app-page-header
-  title="კონტაქტი"
-  subtitle="გაქვს შეკითხვა ან წინადადება? მოგვწერე ან დაგვირეკე."
-  [crumbs]="[{ label: 'კონტაქტი' }]" />
+  [title]="t().contactPage.title"
+  [subtitle]="t().contactPage.subtitle"
+  [crumbs]="[{ label: t().contactPage.title }]" />
 
 <section class="section">
   <div class="container layout">
     <div class="info">
       <div class="item">
-        <span class="label">მისამართი</span>
-        <span>{{ party.address }}</span>
+        <span class="label">{{ t().contactPage.address }}</span>
+        <a [href]="party.mapLink" target="_blank" rel="noopener">{{ t().contact.address }}</a>
       </div>
       <div class="item">
-        <span class="label">ტელეფონი</span>
-        <span>{{ party.phone }}</span>
+        <span class="label">{{ t().contactPage.phone }}</span>
+        <a [href]="party.phoneHref">{{ party.phone }}</a>
       </div>
       <div class="item">
-        <span class="label">ელფოსტა</span>
+        <span class="label">{{ t().contactPage.email }}</span>
         <span>{{ party.email }}</span>
       </div>
       <div class="item">
-        <span class="label">სამუშაო საათები</span>
-        <span>[ორშ–პარ, 10:00–18:00]</span>
+        <span class="label">{{ t().contactPage.hours }}</span>
+        <span>{{ t().contact.hours }}</span>
       </div>
-      <div class="map photo-placeholder">რუკა — [Google Maps ჩასმა]</div>
+      <iframe class="map" [src]="mapUrl" [title]="t().contactPage.mapTitle + ' — ' + t().contact.address" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+      <div class="follow">
+        <span class="label">{{ t().contactPage.follow }}</span>
+        <app-social-links variant="cards" />
+      </div>
     </div>
 
     <div class="form-card">
-      <h2>მოგვწერე</h2>
+      <h2>{{ t().contactPage.write }}</h2>
       @if (sent()) {
-        <p class="ok" role="status">გმადლობთ! თქვენი შეტყობინება გაიგზავნა.</p>
-        <button type="button" class="btn btn-outline" (click)="sent.set(false)">ახალი შეტყობინება</button>
+        <p class="ok" role="status">{{ t().contactPage.sent }}</p>
+        <button type="button" class="btn btn-outline" (click)="sent.set(false)">{{ t().contactPage.again }}</button>
       } @else {
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="field">
-            <label for="c-name">სახელი</label>
+            <label for="c-name">{{ t().contactPage.name }}</label>
             <input id="c-name" type="text" formControlName="name" autocomplete="name" [attr.aria-invalid]="showError('name')">
-            @if (showError('name')) { <span class="error">შეიყვანეთ სახელი</span> }
+            @if (showError('name')) { <span class="error">{{ t().contactPage.errors.name }}</span> }
           </div>
           <div class="field">
-            <label for="c-email">ელფოსტა</label>
+            <label for="c-email">{{ t().contactPage.email }}</label>
             <input id="c-email" type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="showError('email')">
-            @if (showError('email')) { <span class="error">შეიყვანეთ სწორი ელფოსტა</span> }
+            @if (showError('email')) { <span class="error">{{ t().contactPage.errors.email }}</span> }
           </div>
           <div class="field full">
-            <label for="c-subject">თემა</label>
+            <label for="c-subject">{{ t().contactPage.subject }}</label>
             <input id="c-subject" type="text" formControlName="subject">
           </div>
           <div class="field full">
-            <label for="c-message">შეტყობინება</label>
+            <label for="c-message">{{ t().contactPage.message }}</label>
             <textarea id="c-message" rows="6" formControlName="message" [attr.aria-invalid]="showError('message')"></textarea>
-            @if (showError('message')) { <span class="error">შეტყობინება ძალიან მოკლეა</span> }
+            @if (showError('message')) { <span class="error">{{ t().contactPage.errors.message }}</span> }
           </div>
-          <button type="submit" class="btn btn-primary full">გაგზავნა</button>
+          <button type="submit" class="btn btn-primary full">{{ t().contactPage.send }}</button>
         </form>
       }
     </div>

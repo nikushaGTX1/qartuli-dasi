@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-hero',
@@ -7,6 +8,7 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class Hero {
+  readonly t = inject(I18n).dict;
   /** Eight-pointed star taken from the logo, used as a faint background pattern. */
   readonly starPoints =
     '23,12 16.62,13.91 19.78,19.78 13.91,16.62 12,23 10.09,16.62 4.22,19.78 7.38,13.91 1,12 7.38,10.09 4.22,4.22 10.09,7.38 12,1 13.91,7.38 19.78,4.22 16.62,10.09';

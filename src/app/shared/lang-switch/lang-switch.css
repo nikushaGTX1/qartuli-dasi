@@ -1,0 +1,14 @@
+:host { display: block; }
+.langs { display: flex; align-items: center; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+/* desktop red top bar */
+.bar { gap: 2px; }
+.bar button { color: var(--white); font-size: 13px; font-weight: 500; padding: 4px 8px; border-radius: 999px; opacity: .8; }
+.bar button:hover { opacity: 1; background: rgba(255, 255, 255, .14); }
+.bar button.active { opacity: 1; font-weight: 800; background: rgba(255, 255, 255, .18); }
+
+/* mobile menu segmented control */
+.pill { background: var(--bg-alt); border-radius: 999px; padding: 4px; width: 100%; }
+.pill button { flex: 1; min-height: 44px; border-radius: 999px; color: var(--ink); font-weight: 700; font-size: 14px; }
+.pill button.active { background: var(--white); color: var(--red); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }

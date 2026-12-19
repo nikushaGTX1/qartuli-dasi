@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { FormBuilder, Validators } from '@angular/forms';
 import { PARTY } from '../../core/site-data';
+import { I18n } from '../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-contact',
@@ -11,6 +13,9 @@ import { PARTY } from '../../core/site-data';
 export class Contact {
   private readonly fb = inject(FormBuilder);
   readonly party = PARTY;
+  readonly t = inject(I18n).dict;
+  /** Static Google Maps embed URL from site-data — trusted on purpose. */
+  readonly mapUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(PARTY.mapEmbed);
   readonly sent = signal(false);
 
   readonly form = this.fb.nonNullable.group({

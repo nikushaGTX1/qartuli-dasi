@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { CHAIRMAN, TEAM } from '../../core/site-data';
+import { Component, inject } from '@angular/core';
+import { CHAIRMAN_PHOTO, CHAIRMAN_PHOTO_FACE } from '../../core/site-data';
+import { I18n } from '../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-team',
@@ -8,6 +9,7 @@ import { CHAIRMAN, TEAM } from '../../core/site-data';
   standalone: false,
 })
 export class Team {
-  readonly chairman = CHAIRMAN;
-  readonly members = TEAM;
+  readonly t = inject(I18n).dict;
+  readonly chairmanPhoto = CHAIRMAN_PHOTO;
+  readonly face = CHAIRMAN_PHOTO_FACE;
 }

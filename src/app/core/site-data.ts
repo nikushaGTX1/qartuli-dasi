@@ -1,73 +1,36 @@
-import { Principle, RegionOffice, TeamMember } from './models';
+import { SocialLink } from './models';
 
 export const PARTY = {
-  name: 'ქართული დასი',
-  latin: 'Kartuli Dasi',
-  founded: '2007 წლის იანვარი',
-  phone: '[+995 XXX XX XX XX]',
+  phone: '0322 881003',
+  /** Same number in international format, for tel: links. */
+  phoneHref: 'tel:+995322881003',
   email: '[info@kartulidasi.ge]',
-  address: '[მისამართი, თბილისი]',
+  // address & opening hours text: core/i18n (contact.address / contact.hours)
+  mapEmbed:
+    'https://www.google.com/maps?q=' +
+    encodeURIComponent('წყნეთის გზატკეცილი 15, თბილისი') +
+    '&output=embed',
+  mapLink:
+    'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent('წყნეთის გზატკეცილი 15, თბილისი'),
 };
 
-export const PRINCIPLES: Principle[] = [
-  {
-    id: 'social-justice',
-    title: 'სოციალური სამართლიანობა',
-    text: 'მემარცხენე ეკონომიკური ხედვა: სამართლიანი შრომის პირობები, ღირსეული ანაზღაურება და სოციალური დაცვა ყველასთვის.',
-    details: ['[პრინციპის დეტალური აღწერა — კონკრეტული ინიციატივები და მიზნები.]'],
-  },
-  {
-    id: 'national-interests',
-    title: 'ეროვნული ინტერესები',
-    text: 'საქართველოს ინტერესები უპირველესია — სახელმწიფო პოლიტიკა ქართველი ხალხის სამსახურში უნდა იყოს.',
-    details: ['[პრინციპის დეტალური აღწერა — კონკრეტული ინიციატივები და მიზნები.]'],
-  },
-  {
-    id: 'national-wealth',
-    title: 'ეროვნული სიმდიდრე',
-    text: 'პარტია მხარს უჭერს უცხოელების მიერ შეძენილი კომპანიებისა და ქონების ნაციონალიზაციას.',
-    details: ['[პრინციპის დეტალური აღწერა — კონკრეტული ინიციატივები და მიზნები.]'],
-  },
-  {
-    id: 'traditional-values',
-    title: 'ტრადიციული ღირებულებები',
-    text: 'ქართული ოჯახის, ენის, რწმენისა და კულტურის დაცვა და გაფრთხილება.',
-    details: ['[პრინციპის დეტალური აღწერა — კონკრეტული ინიციატივები და მიზნები.]'],
-  },
+/**
+ * Social media pages.
+ * TODO: replace each url with the party's real page.
+ */
+export const SOCIAL: SocialLink[] = [
+  { name: 'Facebook', url: 'https://www.facebook.com/', icon: 'facebook' },
+  { name: 'Instagram', url: 'https://www.instagram.com/', icon: 'instagram' },
+  { name: 'YouTube', url: 'https://www.youtube.com/', icon: 'youtube' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/', icon: 'tiktok' },
 ];
 
-export const CHAIRMAN: TeamMember = {
-  name: 'ჯონდი ბაღათურია',
-  role: 'პარტიის დამფუძნებელი და თავმჯდომარე',
-  bio: 'პარტიის დაარსებამდე ის საქართველოს ლეიბორისტული პარტიის ერთ-ერთი წამყვანი აქტივისტი იყო, რომელიც 2006 წლის დეკემბერში დატოვა. 2008 წლის საპარლამენტო არჩევნებში საქართველოს პარლამენტის წევრად აირჩიეს.',
-};
-
-export const TEAM: TeamMember[] = [
-  { name: '[სახელი გვარი]', role: '[გენერალური მდივანი]' },
-  { name: '[სახელი გვარი]', role: '[პოლიტსაბჭოს წევრი]' },
-  { name: '[სახელი გვარი]', role: '[პოლიტსაბჭოს წევრი]' },
-  { name: '[სახელი გვარი]', role: '[პრესსამსახურის ხელმძღვანელი]' },
-  { name: '[სახელი გვარი]', role: '[ახალგაზრდული ფრთის ხელმძღვანელი]' },
-  { name: '[სახელი გვარი]', role: '[რეგიონული კოორდინატორი]' },
-];
-
-const office = (region: string, center: string): RegionOffice => ({
-  region,
-  center,
-  address: '[ოფისის მისამართი]',
-  phone: '[ტელეფონი]',
-});
-
-export const REGIONS: RegionOffice[] = [
-  office('თბილისი', 'თბილისი'),
-  office('აჭარა', 'ბათუმი'),
-  office('გურია', 'ოზურგეთი'),
-  office('იმერეთი', 'ქუთაისი'),
-  office('კახეთი', 'თელავი'),
-  office('მცხეთა-მთიანეთი', 'მცხეთა'),
-  office('რაჭა-ლეჩხუმი და ქვემო სვანეთი', 'ამბროლაური'),
-  office('სამეგრელო-ზემო სვანეთი', 'ზუგდიდი'),
-  office('სამცხე-ჯავახეთი', 'ახალციხე'),
-  office('ქვემო ქართლი', 'რუსთავი'),
-  office('შიდა ქართლი', 'გორი'),
-];
+/**
+ * Chairman photos (in public/images). CHAIRMAN_PHOTO is the full picture for the large
+ * desktop portrait; CHAIRMAN_PHOTO_FACE is a close crop of the face for the small round
+ * portrait on phones. Set CHAIRMAN_PHOTO to '' to show the party logo instead.
+ * All other texts (program, history, team, regions…) are in core/i18n/ka.ts, en.ts, ru.ts.
+ */
+export const CHAIRMAN_PHOTO = 'images/chairman.jpg';
+export const CHAIRMAN_PHOTO_FACE = 'images/chairman-face.jpg';

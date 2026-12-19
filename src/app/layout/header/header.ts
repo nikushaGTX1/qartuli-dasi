@@ -1,11 +1,19 @@
-import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, computed, inject, signal } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
 import { PARTY } from '../../core/site-data';
+import { I18n } from '../../core/i18n/i18n.service';
+import { Dict } from '../../core/i18n/ka';
 
-export interface NavItem {
-  label: string;
-  path: string;
-}
+const NAV: { key: keyof Dict['nav']; path: string }[] = [
+  { key: 'home', path: '/' },
+  { key: 'about', path: '/about' },
+  { key: 'program', path: '/program' },
+  { key: 'news', path: '/news' },
+  { key: 'archive', path: '/archive' },
+  { key: 'team', path: '/team' },
+  { key: 'regions', path: '/regions' },
+  { key: 'contact', path: '/contact' },
+];
 
 @Component({
   selector: 'app-header',
@@ -15,18 +23,11 @@ export interface NavItem {
 })
 export class Header {
   private readonly doc = inject(DOCUMENT);
+  readonly t = inject(I18n).dict;
   readonly party = PARTY;
   readonly menuOpen = signal(false);
 
-  readonly nav: NavItem[] = [
-    { label: 'მთავარი', path: '/' },
-    { label: 'ჩვენს შესახებ', path: '/about' },
-    { label: 'პროგრამა', path: '/program' },
-    { label: 'სიახლეები', path: '/news' },
-    { label: 'გუნდი', path: '/team' },
-    { label: 'რეგიონები', path: '/regions' },
-    { label: 'კონტაქტი', path: '/contact' },
-  ];
+  readonly nav = computed(() => NAV.map((n) => ({ path: n.path, label: this.t().nav[n.key] })));
 
   constructor() {
     // Close the mobile menu whenever the user navigates (header links, tab bar, browser back).

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-join',
@@ -7,9 +8,5 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class Join {
-  readonly reasons = [
-    { title: 'მოხალისეობა', text: 'მიიღე მონაწილეობა პარტიის კამპანიებსა და ღონისძიებებში.' },
-    { title: 'ადგილობრივი შეხვედრები', text: 'შეხვდი პარტიის წევრებს შენს ქალაქსა და რეგიონში.' },
-    { title: 'არჩევნები', text: 'დაგვეხმარე არჩევნებში — როგორც დამკვირვებელი ან აქტივისტი.' },
-  ];
+  readonly t = inject(I18n).dict;
 }

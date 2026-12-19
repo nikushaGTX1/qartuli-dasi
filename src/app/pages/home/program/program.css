@@ -2,7 +2,7 @@
 .intro { max-width: 680px; margin-bottom: 40px; }
 .intro p { font-size: 17px; line-height: 1.7; color: var(--muted); }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
 .card {
   background: var(--white); padding: 32px 28px; border-top: 4px solid var(--red);
   color: var(--ink); display: flex; flex-direction: column; gap: 14px;
@@ -20,7 +20,7 @@
   .intro p { font-size: 15px; }
   .cards {
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -20px; padding: 4px 20px 16px; scroll-padding-left: 20px;
+    margin: 0 -20px; padding: 4px 20px 16px; scroll-padding-inline: 20px;
     scrollbar-width: none;
   }
   .cards::-webkit-scrollbar { display: none; }

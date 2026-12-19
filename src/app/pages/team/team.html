@@ -1,37 +1,36 @@
 <app-page-header
-  title="გუნდი"
-  subtitle="ადამიანები, რომლებიც ქართული დასის საქმიანობას წარმართავენ."
-  [crumbs]="[{ label: 'გუნდი' }]" />
+  [title]="t().team.title"
+  [subtitle]="t().team.subtitle"
+  [crumbs]="[{ label: t().team.title }]" />
 
 <section class="section">
   <div class="container">
     <div class="chair">
-      @if (chairman.photo) {
-        <img [src]="chairman.photo" [alt]="chairman.name" class="chair-photo">
+      @if (chairmanPhoto) {
+        <picture class="chair-photo-wrap">
+        <source media="(max-width: 768px)" [attr.srcset]="face">
+        <img [src]="chairmanPhoto" [alt]="t().chairman.name" class="chair-photo" width="1000" height="1000">
+      </picture>
       } @else {
-        <div class="chair-photo photo-placeholder">თავმჯდომარის ფოტო</div>
+        <div class="chair-photo photo-placeholder logo-placeholder"><img src="logo.png" alt=""></div>
       }
       <div class="chair-text">
-        <span class="eyebrow">თავმჯდომარე</span>
-        <h2>{{ chairman.name }}</h2>
-        <span class="role">{{ chairman.role }}</span>
-        <p>{{ chairman.bio }}</p>
+        <span class="eyebrow">{{ t().chairman.short }}</span>
+        <h2>{{ t().chairman.name }}</h2>
+        <span class="role">{{ t().chairman.role }}</span>
+        <p>{{ t().chairman.bio }}</p>
       </div>
     </div>
 
-    <div class="section-head head"><h2 class="section-title">პოლიტსაბჭო და ხელმძღვანელობა</h2></div>
+    <div class="section-head head"><h2 class="section-title">{{ t().team.boardTitle }}</h2></div>
     <ul class="grid">
-      @for (m of members; track $index) {
+      @for (role of t().team.roles; track $index) {
         <li class="member">
-          @if (m.photo) {
-            <img [src]="m.photo" [alt]="m.name" class="photo">
-          } @else {
-            <div class="photo photo-placeholder" aria-hidden="true">
-              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-            </div>
-          }
-          <strong>{{ m.name }}</strong>
-          <span>{{ m.role }}</span>
+          <div class="photo photo-placeholder" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </div>
+          <strong>{{ t().team.namePlaceholder }}</strong>
+          <span>{{ role }}</span>
         </li>
       }
     </ul>

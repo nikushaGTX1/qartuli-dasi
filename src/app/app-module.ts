@@ -1,6 +1,9 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TitleStrategy } from '@angular/router';
+import { I18nTitleStrategy } from './core/i18n/title-strategy';
+import { LangSwitch } from './shared/lang-switch/lang-switch';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
@@ -13,6 +16,7 @@ import { TabBar } from './layout/tab-bar/tab-bar';
 // Shared
 import { PageHeader } from './shared/page-header/page-header';
 import { NewsCard } from './shared/news-card/news-card';
+import { SocialLinks } from './shared/social-links/social-links';
 
 // Home sections
 import { Home } from './pages/home/home';
@@ -34,6 +38,8 @@ import { Regions } from './pages/regions/regions';
 import { Contact } from './pages/contact/contact';
 import { Join } from './pages/join/join';
 import { NotFound } from './pages/not-found/not-found';
+import { Archive } from './pages/archive/archive';
+import { ArchiveTeaser } from './pages/home/archive-teaser/archive-teaser';
 
 @NgModule({
   declarations: [
@@ -43,6 +49,8 @@ import { NotFound } from './pages/not-found/not-found';
     TabBar,
     PageHeader,
     NewsCard,
+    SocialLinks,
+    LangSwitch,
     Home,
     Hero,
     QuickLinks,
@@ -60,9 +68,14 @@ import { NotFound } from './pages/not-found/not-found';
     Contact,
     Join,
     NotFound,
+    Archive,
+    ArchiveTeaser,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
-  providers: [provideBrowserGlobalErrorListeners()],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    { provide: TitleStrategy, useClass: I18nTitleStrategy },
+  ],
   bootstrap: [App],
 })
 export class AppModule {}

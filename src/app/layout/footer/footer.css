@@ -3,7 +3,11 @@
 .footer a:hover { color: var(--white); }
 
 .footer-top { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
-.footer-brand { flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 1.7; }
+.footer-brand { flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; font-size: 15px; line-height: 1.6; }
+.contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.contacts li { display: flex; align-items: flex-start; gap: 10px; }
+.contacts svg { flex: none; margin-top: 2px; color: #e2626e; }
+.follow { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 56px; height: 56px; }
 .brand-name { font-family: var(--font-serif); font-weight: 800; font-size: 22px; color: var(--white); }

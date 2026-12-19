@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { REGIONS } from '../../core/site-data';
+import { Component, inject } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-regions',
@@ -8,5 +8,5 @@ import { REGIONS } from '../../core/site-data';
   standalone: false,
 })
 export class Regions {
-  readonly regions = REGIONS;
+  readonly t = inject(I18n).dict;
 }

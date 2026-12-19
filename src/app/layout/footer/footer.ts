@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n.service';
+import { PARTY } from '../../core/site-data';
 
 interface FooterColumn {
   title: string;
@@ -12,28 +14,35 @@ interface FooterColumn {
   standalone: false,
 })
 export class Footer {
+  readonly party = PARTY;
   readonly year = new Date().getFullYear();
 
-  readonly columns: FooterColumn[] = [
-    {
-      title: 'პარტია',
-      links: [
-        { label: 'ჩვენს შესახებ', path: '/about' },
-        { label: 'პროგრამა', path: '/program' },
-        { label: 'გუნდი', path: '/team' },
-        { label: 'რეგიონები', path: '/regions' },
-      ],
-    },
-    {
-      title: 'მედია',
-      links: [
-        { label: 'სიახლეები', path: '/news' },
-        { label: 'გაწევრიანება', path: '/join' },
-        { label: 'შემოწირულობა', path: '/join' },
-        { label: 'კონტაქტი', path: '/contact' },
-      ],
-    },
-  ];
+  readonly t = inject(I18n).dict;
+
+  readonly columns = computed<FooterColumn[]>(() => {
+    const t = this.t();
+    return [
+      {
+        title: t.footer.party,
+        links: [
+          { label: t.nav.about, path: '/about' },
+          { label: t.nav.program, path: '/program' },
+          { label: t.nav.team, path: '/team' },
+          { label: t.nav.regions, path: '/regions' },
+        ],
+      },
+      {
+        title: t.footer.media,
+        links: [
+          { label: t.nav.news, path: '/news' },
+          { label: t.footer.archive, path: '/archive' },
+          { label: t.footer.joinLink, path: '/join' },
+          { label: t.footer.donate, path: '/join' },
+          { label: t.nav.contact, path: '/contact' },
+        ],
+      },
+    ];
+  });
 
   newsletterSent = false;
 

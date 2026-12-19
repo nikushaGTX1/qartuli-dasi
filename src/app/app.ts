@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { I18n } from './core/i18n/i18n.service';
 
 @Component({
   selector: 'app-root',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   standalone: false,
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  readonly t = inject(I18n).dict;
+}

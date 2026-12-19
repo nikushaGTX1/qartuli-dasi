@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { PARTY } from '../../core/site-data';
+import { Component, inject } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-about',
@@ -8,11 +8,5 @@ import { PARTY } from '../../core/site-data';
   standalone: false,
 })
 export class About {
-  readonly party = PARTY;
-  readonly facts = [
-    { label: 'დაარსდა', value: '2007 წლის იანვარი' },
-    { label: 'თავმჯდომარე', value: 'ჯონდი ბაღათურია' },
-    { label: 'პოლიტიკური მიმართულება', value: 'მემარცხენე, ეროვნული' },
-    { label: 'სტატუსი', value: 'ოპოზიციური პარტია' },
-  ];
+  readonly t = inject(I18n).dict;
 }

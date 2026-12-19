@@ -1,0 +1,54 @@
+:host { display: block; }
+.social {
+  list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 8px;
+  --ig-gradient: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.link { display: flex; align-items: center; justify-content: center; transition: background .15s, color .15s, transform .15s, border-color .15s; }
+.icon { display: flex; align-items: center; justify-content: center; }
+.icon svg { width: 18px; height: 18px; }
+
+/* ---------- desktop red top bar: white glyphs ---------- */
+.bar { gap: 4px; }
+.bar .link { width: 32px; height: 32px; border-radius: 50%; color: var(--white); }
+.bar .link:hover { background: rgba(255, 255, 255, .16); color: var(--white); }
+.bar .icon svg { width: 16px; height: 16px; }
+
+/* ---------- round buttons (mobile menu + footer): brand colour on hover ---------- */
+.soft .link, .dark .link { width: 44px; height: 44px; border-radius: 50%; }
+.soft { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.soft .link { width: 100%; height: 52px; border-radius: 14px; background: var(--bg-alt); color: var(--ink); }
+.soft .icon svg { width: 22px; height: 22px; }
+.dark { gap: 10px; }
+.dark .link { width: 46px; height: 46px; background: #2e2727; color: var(--white); }
+.soft .link:hover, .dark .link:hover { color: var(--white); transform: translateY(-2px); }
+.soft .facebook:hover, .dark .facebook:hover { background: #0866ff; }
+.soft .instagram:hover, .dark .instagram:hover { background: var(--ig-gradient); }
+.soft .youtube:hover, .dark .youtube:hover { background: #ff0000; }
+.soft .tiktok:hover, .dark .tiktok:hover { background: #000000; }
+.dark .tiktok:hover { box-shadow: inset 0 0 0 1px #3a3232; }
+
+/* ---------- contact page: real logos ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cards .link {
+  justify-content: flex-start; gap: 14px; min-height: 64px; padding: 0 18px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+  color: var(--ink); font-weight: 700; font-size: 16px;
+}
+.cards .link:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28, 23, 23, .08); }
+.cards .icon { width: 40px; height: 40px; flex: none; }
+.cards .icon svg { width: 36px; height: 36px; }
+
+/* Facebook: blue round "f" logo */
+.cards .facebook .icon { color: #0866ff; }
+/* Instagram: white camera on the Instagram gradient */
+.cards .instagram .icon { background: var(--ig-gradient); border-radius: 11px; color: var(--white); }
+.cards .instagram .icon svg { width: 24px; height: 24px; }
+/* YouTube: red play button */
+.cards .youtube .icon { color: #ff0000; }
+.cards .youtube .icon svg { width: 38px; height: 38px; }
+/* TikTok: white note with the cyan / red offset on black */
+.cards .tiktok .icon { background: #000000; border-radius: 11px; color: var(--white); }
+.cards .tiktok .icon svg {
+  width: 21px; height: 21px;
+  filter: drop-shadow(-1.4px -1.2px 0 #25f4ee) drop-shadow(1.4px 1.2px 0 #fe2c55);
+}

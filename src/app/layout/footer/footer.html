@@ -3,39 +3,56 @@
     <div class="footer-top">
       <div class="footer-brand">
         <div class="brand">
-          <img src="logo.png" alt="ქართული დასის ლოგო" width="56" height="56">
-          <span class="brand-name">ქართული დასი</span>
+          <img src="logo.png" [alt]="t().brand.logoAlt" width="56" height="56">
+          <span class="brand-name">{{ t().brand.name }}</span>
         </div>
-        <p>[მისამართი, თბილისი]<br>[ტელეფონი] · [ელფოსტა]</p>
+        <ul class="contacts">
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <a [href]="party.mapLink" target="_blank" rel="noopener">{{ t().contact.address }}</a>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            <a [href]="party.phoneHref">{{ party.phone }}</a>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>{{ t().contact.hours }}</span>
+          </li>
+        </ul>
+        <div class="follow">
+          <span class="footer-title">{{ t().footer.follow }}</span>
+          <app-social-links variant="dark" />
+        </div>
       </div>
 
-      @for (col of columns; track col.title) {
+      @for (col of columns(); track col.title) {
         <div class="footer-col">
           <span class="footer-title">{{ col.title }}</span>
-          @for (link of col.links; track link.label) {
+          @for (link of col.links; track $index) {
             <a [routerLink]="link.path">{{ link.label }}</a>
           }
         </div>
       }
 
       <form class="newsletter" (submit)="subscribe($event)">
-        <label for="newsletter-email" class="footer-title">გამოიწერე სიახლეები</label>
+        <label for="newsletter-email" class="footer-title">{{ t().footer.newsletter }}</label>
         @if (newsletterSent) {
-          <p class="sent">გმადლობთ! თქვენ გამოიწერეთ სიახლეები.</p>
+          <p class="sent">{{ t().footer.subscribed }}</p>
         } @else {
           <div class="newsletter-row">
-            <input name="email" id="newsletter-email" type="email" placeholder="ელფოსტა" autocomplete="email" required>
-            <button type="submit">გამოწერა</button>
+            <input name="email" id="newsletter-email" type="email" [placeholder]="t().footer.emailPh" autocomplete="email" required>
+            <button type="submit">{{ t().footer.subscribe }}</button>
           </div>
         }
       </form>
     </div>
 
     <div class="footer-bottom">
-      <span>© {{ year }} ქართული დასი. ყველა უფლება დაცულია.</span>
+      <span>© {{ year }} {{ t().brand.name }}. {{ t().footer.rights }}</span>
       <span class="legal">
-        <a href="#">კონფიდენციალურობა</a>
-        <a href="#">შემოწირულობის წესები</a>
+        <a href="#">{{ t().footer.privacy }}</a>
+        <a href="#">{{ t().footer.donationRules }}</a>
       </span>
     </div>
   </div>

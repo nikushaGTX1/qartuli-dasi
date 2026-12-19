@@ -1,17 +1,20 @@
 <section class="section">
   <div class="container leader">
-    @if (chairman.photo) {
-      <img [src]="chairman.photo" [alt]="chairman.name" class="portrait">
+    @if (photo) {
+      <picture class="portrait-wrap">
+        <source media="(max-width: 768px)" [attr.srcset]="face">
+        <img [src]="photo" [alt]="t().chairman.name" class="portrait" width="1000" height="1000">
+      </picture>
     } @else {
-      <!-- Add the official photo as CHAIRMAN.photo in core/site-data.ts -->
-      <div class="portrait photo-placeholder">თავმჯდომარის პორტრეტი</div>
+      <!-- Add the official photo as CHAIRMAN_PHOTO in core/site-data.ts -->
+      <div class="portrait photo-placeholder logo-placeholder"><img src="logo.png" alt=""></div>
     }
 
     <div class="leader-text">
-      <span class="eyebrow">პარტიის თავმჯდომარე</span>
-      <h2 class="leader-name">{{ chairman.name }}</h2>
-      <p class="bio">{{ chairman.role }}. {{ chairman.bio }}</p>
-      <a routerLink="/team" class="btn btn-outline">გაიცანი გუნდი →</a>
+      <span class="eyebrow">{{ t().chairman.eyebrow }}</span>
+      <h2 class="leader-name">{{ t().chairman.name }}</h2>
+      <p class="bio">{{ t().chairman.role }}. {{ t().chairman.bio }}</p>
+      <a routerLink="/team" class="btn btn-outline">{{ t().chairman.meetTeam }}</a>
     </div>
   </div>
 </section>

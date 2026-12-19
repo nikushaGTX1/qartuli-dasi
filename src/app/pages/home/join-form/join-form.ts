@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-join-form',
@@ -10,19 +11,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 export class JoinForm {
   private readonly fb = inject(FormBuilder);
 
-  readonly regions = [
-    'თბილისი',
-    'აჭარა',
-    'გურია',
-    'იმერეთი',
-    'კახეთი',
-    'მცხეთა-მთიანეთი',
-    'რაჭა-ლეჩხუმი და ქვემო სვანეთი',
-    'სამეგრელო-ზემო სვანეთი',
-    'სამცხე-ჯავახეთი',
-    'ქვემო ქართლი',
-    'შიდა ქართლი',
-  ];
+  readonly t = inject(I18n).dict;
 
   readonly form = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.maxLength(50)]],

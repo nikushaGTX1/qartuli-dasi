@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { NewsService } from '../../../core/news.service';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-news',
@@ -8,7 +9,9 @@ import { NewsService } from '../../../core/news.service';
   standalone: false,
 })
 export class News {
-  private readonly latestNews = inject(NewsService).latest(4);
-  readonly featured = this.latestNews[0];
-  readonly latest = this.latestNews.slice(1);
+  private readonly news = inject(NewsService);
+  readonly t = inject(I18n).dict;
+  private readonly latestNews = computed(() => this.news.latest(4));
+  readonly featured = computed(() => this.latestNews()[0]);
+  readonly latest = computed(() => this.latestNews().slice(1));
 }

@@ -2,34 +2,28 @@
   <div class="container">
     <div class="news-head">
       <div class="section-head">
-        <h2 class="section-title">სიახლეები</h2>
+        <h2 class="section-title">{{ t().news.title }}</h2>
       </div>
-      <a routerLink="/news" class="all-link">ყველა სიახლე →</a>
+      <a routerLink="/news" class="all-link">{{ t().news.all }}</a>
     </div>
 
     <div class="news-layout">
-      <a [routerLink]="['/news', featured.id]" class="featured">
-        @if (featured.image) {
+      @if (featured(); as featured) {
+        <a [routerLink]="['/news', featured.id]" class="featured">
           <img [src]="featured.image" alt="" class="featured-img">
-        } @else {
-          <div class="featured-img photo-placeholder">მთავარი სიახლის ფოტო</div>
-        }
-        <span class="eyebrow">{{ featured.category }} · {{ featured.date }}</span>
-        <h3>{{ featured.title }}</h3>
-        <p>{{ featured.summary }}</p>
-      </a>
+          <span class="eyebrow">{{ t().news.categories[featured.category] }} · {{ featured.date }}</span>
+          <h3>{{ featured.title }}</h3>
+          <p>{{ featured.summary }}</p>
+        </a>
+      }
 
       <ul class="latest">
-        @for (item of latest; track item.id) {
+        @for (item of latest(); track item.id) {
           <li>
             <a [routerLink]="['/news', item.id]" class="latest-item">
-              @if (item.image) {
-                <img [src]="item.image" alt="" class="thumb">
-              } @else {
-                <div class="thumb photo-placeholder">ფოტო</div>
-              }
+              <img [src]="item.image" alt="" class="thumb">
               <span class="latest-text">
-                <span class="eyebrow small">{{ item.category }} · {{ item.date }}</span>
+                <span class="eyebrow small">{{ t().news.categories[item.category] }} · {{ item.date }}</span>
                 <span class="latest-title">{{ item.title }}</span>
               </span>
             </a>

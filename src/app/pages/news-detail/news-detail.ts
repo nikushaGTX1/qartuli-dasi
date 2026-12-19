@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { NewsService } from '../../core/news.service';
+import { I18n } from '../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-news-detail',
@@ -9,6 +10,7 @@ import { NewsService } from '../../core/news.service';
 })
 export class NewsDetail {
   private readonly news = inject(NewsService);
+  readonly t = inject(I18n).dict;
 
   /** Bound from the :id route parameter (withComponentInputBinding). */
   readonly id = input.required<string>();

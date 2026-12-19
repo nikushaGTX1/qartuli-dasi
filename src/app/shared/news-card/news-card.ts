@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n.service';
 import { NewsItem } from '../../core/models';
 
 @Component({
@@ -8,5 +9,6 @@ import { NewsItem } from '../../core/models';
   standalone: false,
 })
 export class NewsCard {
+  readonly t = inject(I18n).dict;
   readonly item = input.required<NewsItem>();
 }

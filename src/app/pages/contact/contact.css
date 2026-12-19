@@ -2,7 +2,10 @@
 .info { flex: 1 1 320px; display: flex; flex-direction: column; }
 .item { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; }
 .label { font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .06em; }
-.map { margin-top: 24px; aspect-ratio: 4 / 3; }
+.item a { color: var(--ink); }
+.item a:hover { color: var(--red); }
+.map { margin-top: 24px; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 12px; background: var(--bg-alt); }
+.follow { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
 .form-card { flex: 1 1 460px; min-width: 0; background: var(--bg-alt); padding: 36px; border-top: 4px solid var(--red); display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .form-card h2 { font-family: var(--font-serif); font-size: 28px; font-weight: 800; }
 form { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -22,7 +25,8 @@ input:focus, textarea:focus { border-color: var(--red); outline: none; box-shado
   .layout { gap: 28px; }
   .info { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .item { padding: 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; word-break: break-word; }
-  .map { grid-column: 1 / -1; margin-top: 4px; aspect-ratio: 16 / 10; border-radius: 12px; }
+  .map { grid-column: 1 / -1; margin-top: 4px; aspect-ratio: 16 / 11; }
+  .follow { grid-column: 1 / -1; margin-top: 12px; }
   .form-card { border-radius: 16px; padding: 22px 18px; }
   input, textarea { font-size: 16px; border-radius: 10px; }
   input { height: 52px; }
