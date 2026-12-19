@@ -1,6 +1,6 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { I18n } from '../../core/i18n/i18n.service';
-import { SOCIAL } from '../../core/site-data';
+import { SiteContent } from '../../core/site-content.service';
 
 /** Official brand glyphs from Simple Icons (CC0, https://simpleicons.org). */
 const ICON_PATHS: Record<string, string> = {
@@ -24,5 +24,6 @@ const ICON_PATHS: Record<string, string> = {
 export class SocialLinks {
   readonly t = inject(I18n).dict;
   readonly variant = input<'bar' | 'soft' | 'dark' | 'cards'>('soft');
-  readonly links = SOCIAL.map((s) => ({ ...s, path: ICON_PATHS[s.icon] }));
+  private readonly content = inject(SiteContent);
+  readonly links = computed(() => this.content.social().map((s) => ({ ...s, path: ICON_PATHS[s.icon] })));
 }

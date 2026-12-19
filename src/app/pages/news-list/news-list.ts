@@ -16,6 +16,7 @@ export class NewsList {
   readonly t = inject(I18n).dict;
 
   readonly categories = this.news.categories;
+  readonly loading = this.news.loading;
   readonly active = signal<NewsCategory | null>(null);
   readonly page = signal(1);
 

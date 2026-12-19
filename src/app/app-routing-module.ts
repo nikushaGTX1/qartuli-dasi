@@ -23,6 +23,7 @@ const routes: Routes = [
   { path: 'regions', component: Regions, data: { titleKey: 'regions' } },
   { path: 'contact', component: Contact, data: { titleKey: 'contact' } },
   { path: 'join', component: Join, data: { titleKey: 'join' } },
+  { path: 'admin', loadChildren: () => import('./admin/admin-module').then((m) => m.AdminModule) },
   { path: '**', component: NotFound, data: { titleKey: 'notFound' } },
 ];
 

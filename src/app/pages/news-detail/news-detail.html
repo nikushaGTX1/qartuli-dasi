@@ -1,4 +1,7 @@
-@if (article(); as a) {
+@if (loading()) {
+  <app-page-header [title]="t().news.title" [crumbs]="[{ label: t().news.title, link: '/news' }]" />
+  <section class="section"><div class="container" aria-busy="true"></div></section>
+} @else if (article(); as a) {
   <app-page-header [title]="a.title" [crumbs]="[{ label: t().news.title, link: '/news' }, { label: a.title }]" />
 
   <section class="section">
@@ -6,7 +9,7 @@
       <article class="article">
         <span class="eyebrow">{{ t().news.categories[a.category] }} · {{ a.date }}</span>
         <img [src]="a.image" alt="" class="cover">
-        <p class="lead">{{ a.summary }}</p>
+        @if (a.summary) { <p class="lead">{{ a.summary }}</p> }
         @for (p of a.body; track $index) {
           <p>{{ p }}</p>
         }
@@ -15,7 +18,7 @@
           <span>{{ t().news.share }}</span>
           <a [href]="shareUrl('facebook')" target="_blank" rel="noopener" class="share-btn">Facebook</a>
           <a [href]="shareUrl('x')" target="_blank" rel="noopener" class="share-btn">X</a>
-          <button type="button" class="share-btn" (click)="copyLink()">{{ copied ? t().news.copied : t().news.copy }}</button>
+          <button type="button" class="share-btn" (click)="copyLink()">{{ copied() ? t().news.copied : t().news.copy }}</button>
         </div>
       </article>
 

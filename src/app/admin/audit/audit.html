@@ -1,0 +1,48 @@
+<div class="adm-page-head">
+  <div>
+    <h1>ცვლილებების ისტორია</h1>
+    <p class="adm-muted">ვინ, როდის და რა შეცვალა; შესვლები და წარუმატებელი მცდელობები. ბოლო 1000 ჩანაწერი.</p>
+  </div>
+</div>
+
+<div class="adm-toolbar">
+  <input
+    class="adm-input adm-search"
+    type="search"
+    placeholder="ძებნა: ელფოსტა, სათაური, IP…"
+    aria-label="ძებნა ისტორიაში"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+  />
+  <label class="adm-check">
+    <input type="checkbox" [checked]="onlySecurity()" (change)="onlySecurity.set($any($event.target).checked)" />
+    მხოლოდ შესვლები და უსაფრთხოება
+  </label>
+</div>
+
+@if (error()) {
+  <p class="adm-alert error">{{ error() }}</p>
+} @else if (entries() === null) {
+  <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+} @else {
+  <div class="adm-table-wrap adm-card">
+    <table class="adm-table">
+      <thead>
+        <tr><th scope="col">დრო</th><th scope="col">ვინ</th><th scope="col">მოქმედება</th><th scope="col">დეტალები</th><th scope="col">IP</th></tr>
+      </thead>
+      <tbody>
+        @for (e of filtered(); track e.id) {
+          <tr [class.bad]="isBad(e)">
+            <td class="nowrap">{{ formatDate(e.at, true) }}</td>
+            <td>{{ e.userEmail || '—' }}</td>
+            <td>{{ action(e) }} {{ entity(e) }}</td>
+            <td class="adm-details-cell">{{ e.details }}</td>
+            <td class="mono">{{ e.ip }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="adm-empty">ჩანაწერები არ არის.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

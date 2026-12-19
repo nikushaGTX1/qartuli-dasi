@@ -1,3 +1,4 @@
+@if (videos().length) {
 <section class="teaser">
   <div class="container">
     <div class="head">
@@ -14,7 +15,7 @@
             <img [src]="v.thumb" alt="" loading="lazy">
             <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           </span>
-          <span class="source">{{ v.channel }} · {{ v.show }}</span>
+          @if (v.source) { <span class="source">{{ v.source }}</span> }
           <span class="title">{{ v.title }}</span>
         </a>
       }
@@ -23,3 +24,4 @@
     <a routerLink="/archive" class="btn all">{{ t().archive.all }}</a>
   </div>
 </section>
+}

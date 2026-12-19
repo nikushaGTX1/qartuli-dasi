@@ -24,14 +24,14 @@
               <span class="kind">{{ t().archive.kinds[v.kind] }}</span>
             </span>
             <span class="meta">
-              <span class="source">{{ v.channel }} · {{ v.show }}</span>
+              @if (v.source) { <span class="source">{{ v.source }}</span> }
               <span class="title">{{ v.title }}</span>
               <span class="date">{{ v.date }}</span>
             </span>
           </button>
         </li>
       } @empty {
-        <li class="empty">{{ t().archive.empty }}</li>
+        @if (!loading()) { <li class="empty">{{ t().archive.empty }}</li> }
       }
     </ul>
 
@@ -48,7 +48,7 @@
     <div class="player" role="dialog" aria-modal="true" [attr.aria-label]="v.title" (click)="$event.stopPropagation()">
       <div class="player-head">
         <div>
-          <span class="source">{{ v.channel }} · {{ v.show }} · {{ v.date }}</span>
+          <span class="source">{{ v.source }}{{ v.source && v.date ? " · " : "" }}{{ v.date }}</span>
           <h2>{{ v.title }}</h2>
         </div>
         <button type="button" class="close" (click)="close()" [attr.aria-label]="t().common.close">

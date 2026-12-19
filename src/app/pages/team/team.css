@@ -3,7 +3,7 @@
 .chair-text { flex: 2 1 420px; display: flex; flex-direction: column; gap: 12px; }
 .chair-text h2 { font-family: var(--font-serif); font-size: clamp(30px, 4vw, 42px); font-weight: 800; }
 .role { font-weight: 700; color: var(--muted); }
-.chair-text p { font-size: 17px; line-height: 1.8; color: var(--muted); max-width: 640px; }
+.chair-text p { font-size: 17px; line-height: 1.8; color: var(--muted); max-width: 640px; white-space: pre-line; }
 .head { margin-bottom: 36px; }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; }
 .member { display: flex; flex-direction: column; gap: 6px; }

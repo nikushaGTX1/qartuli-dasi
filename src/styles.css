@@ -135,3 +135,6 @@ body.menu-open { overflow: hidden; }
 /* Chairman portrait: <picture> wrapper must not change the layout of the img inside */
 .portrait-wrap, .chair-photo-wrap { display: contents; }
 .portrait, .chair-photo { object-position: 42% 20%; height: auto; }
+
+/* Spam trap: a form field people never see; bots that fill it in are ignored by the API. */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }

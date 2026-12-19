@@ -8,21 +8,25 @@
     <div class="info">
       <div class="item">
         <span class="label">{{ t().contactPage.address }}</span>
-        <a [href]="party.mapLink" target="_blank" rel="noopener">{{ t().contact.address }}</a>
+        <a [href]="party().mapLink" target="_blank" rel="noopener">{{ t().contact.address }}</a>
       </div>
       <div class="item">
         <span class="label">{{ t().contactPage.phone }}</span>
-        <a [href]="party.phoneHref">{{ party.phone }}</a>
+        <a [href]="party().phoneHref">{{ party().phone }}</a>
       </div>
       <div class="item">
         <span class="label">{{ t().contactPage.email }}</span>
-        <span>{{ party.email }}</span>
+        @if (party().hasEmail) {
+          <a [href]="'mailto:' + party().email">{{ party().email }}</a>
+        } @else {
+          <span>{{ party().email }}</span>
+        }
       </div>
       <div class="item">
         <span class="label">{{ t().contactPage.hours }}</span>
         <span>{{ t().contact.hours }}</span>
       </div>
-      <iframe class="map" [src]="mapUrl" [title]="t().contactPage.mapTitle + ' — ' + t().contact.address" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe class="map" [src]="mapUrl()" [title]="t().contactPage.mapTitle + ' — ' + t().contact.address" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
       <div class="follow">
         <span class="label">{{ t().contactPage.follow }}</span>
@@ -56,7 +60,12 @@
             <textarea id="c-message" rows="6" formControlName="message" [attr.aria-invalid]="showError('message')"></textarea>
             @if (showError('message')) { <span class="error">{{ t().contactPage.errors.message }}</span> }
           </div>
-          <button type="submit" class="btn btn-primary full">{{ t().contactPage.send }}</button>
+          <div class="hp" aria-hidden="true">
+            <label for="c-website">Website</label>
+            <input id="c-website" type="text" formControlName="website" tabindex="-1" autocomplete="off">
+          </div>
+          @if (error()) { <p class="error full" role="alert">{{ error() }}</p> }
+          <button type="submit" class="btn btn-primary full" [disabled]="sending()">{{ sending() ? t().common.sending : t().contactPage.send }}</button>
         </form>
       }
     </div>

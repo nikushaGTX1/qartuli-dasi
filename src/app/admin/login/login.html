@@ -1,0 +1,40 @@
+<div class="adm-login">
+  <form class="adm-login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <img src="logo.png" alt="ქართული დასის ლოგო" width="72" height="72" />
+    <h1>ადმინ პანელი</h1>
+    <p class="adm-muted">ქართული დასი — საიტის მართვა</p>
+
+    @if (expired) {
+      <p class="adm-alert">სესია ამოიწურა. გთხოვთ, შედით თავიდან.</p>
+    }
+    @if (error()) {
+      <p class="adm-alert error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="adm-field" [class.has-error]="form.controls.email.invalid && form.controls.email.touched">
+      <label class="adm-label" for="login-email">ელფოსტა</label>
+      <input id="login-email" class="adm-input" type="email" formControlName="email" autocomplete="username" autofocus />
+    </div>
+    <div class="adm-field" [class.has-error]="form.controls.password.invalid && form.controls.password.touched">
+      <label class="adm-label" for="login-password">პაროლი</label>
+      <div class="adm-password">
+        <input
+          id="login-password"
+          class="adm-input"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <button type="button" class="adm-link" (click)="showPassword.set(!showPassword())" [attr.aria-pressed]="showPassword()">
+          {{ showPassword() ? 'დამალვა' : 'ჩვენება' }}
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" class="adm-btn adm-btn-primary adm-btn-block" [disabled]="busy()">
+      @if (busy()) { <span class="adm-spinner"></span> } შესვლა
+    </button>
+    <p class="adm-hint center">5 არასწორი ცდის შემდეგ ანგარიში 15 წუთით იბლოკება.</p>
+  </form>
+  <a href="/" class="adm-back">← საიტზე დაბრუნება</a>
+</div>

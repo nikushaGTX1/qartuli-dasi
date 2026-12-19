@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CHAIRMAN_PHOTO, CHAIRMAN_PHOTO_FACE } from '../../../core/site-data';
+import { PeopleService } from '../../../core/people.service';
 import { I18n } from '../../../core/i18n/i18n.service';
 
 @Component({
@@ -10,6 +10,5 @@ import { I18n } from '../../../core/i18n/i18n.service';
 })
 export class Leader {
   readonly t = inject(I18n).dict;
-  readonly photo = CHAIRMAN_PHOTO;
-  readonly face = CHAIRMAN_PHOTO_FACE;
+  readonly chairman = inject(PeopleService).chairman;
 }

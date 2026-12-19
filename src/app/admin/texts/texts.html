@@ -1,0 +1,91 @@
+<div class="adm-page-head">
+  <div>
+    <h1>საიტის ტექსტები</h1>
+    <p class="adm-muted">
+      აქ იცვლება საიტის ყველა წარწერა სამ ენაზე. შეცვლილი ტექსტი ნიშნულია; „საწყისის დაბრუნება“ აღადგენს თავდაპირველს.
+    </p>
+  </div>
+</div>
+
+<div class="adm-toolbar">
+  <input
+    class="adm-input adm-search"
+    type="search"
+    placeholder="ძებნა ყველა ტექსტში…"
+    aria-label="ძებნა ყველა ტექსტში"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+  />
+  <label class="adm-check">
+    <input type="checkbox" [checked]="onlyChanged()" (change)="onlyChanged.set($any($event.target).checked)" />
+    მხოლოდ შეცვლილები
+  </label>
+</div>
+
+@if (error()) {
+  <p class="adm-alert error">{{ error() }}</p>
+}
+
+<div class="adm-texts">
+  <nav class="adm-text-sections" aria-label="საიტის ნაწილები" [class.dim]="query()">
+    @for (s of sections; track s.id) {
+      <button type="button" [class.active]="!query() && section() === s.id" (click)="section.set(s.id); query.set('')">
+        {{ s.title }}
+        @if (changedCount().get(s.id); as c) { <span class="adm-count">{{ c }}</span> }
+      </button>
+    }
+  </nav>
+
+  <section class="adm-text-list">
+    @if (query()) {
+      <p class="adm-muted">ძიების შედეგი: {{ rows().length }}</p>
+    } @else {
+      <h2 class="adm-h2">{{ sectionTitle(section()) }}</h2>
+    }
+    @for (r of rows(); track r.key) {
+      <article class="adm-text-item adm-card" [class.changed]="r.override" [class.open]="editingKey() === r.key">
+        <header>
+          <code class="adm-key">{{ query() ? sectionTitle(r.section) + ' › ' : '' }}{{ r.label || r.key }}</code>
+          @if (r.override) { <span class="adm-badge red">შეცვლილია</span> }
+        </header>
+
+        @if (editingKey() === r.key) {
+          <form [formGroup]="form" (ngSubmit)="save(r)" class="adm-text-form">
+            @for (l of [{ c: 'ka', n: 'ქართული' }, { c: 'en', n: 'English' }, { c: 'ru', n: 'Русский' }]; track l.c) {
+              <div class="adm-field">
+                <label class="adm-label" [for]="'tx-' + l.c">{{ l.n }}</label>
+                <textarea
+                  class="adm-input"
+                  [id]="'tx-' + l.c"
+                  [rows]="r.long ? 5 : 2"
+                  [formControlName]="l.c"
+                  [attr.lang]="l.c"
+                ></textarea>
+              </div>
+            }
+            <div class="adm-panel-actions">
+              <button type="button" class="adm-btn adm-btn-ghost" (click)="cancel()">გაუქმება</button>
+              <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving()">
+                @if (saving()) { <span class="adm-spinner"></span> } შენახვა
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="adm-text-values" (click)="edit(r)">
+            <p lang="ka">{{ shown(r, 'ka') }}</p>
+            <p lang="en" class="adm-muted"><span class="adm-lang">EN</span> {{ shown(r, 'en') }}</p>
+            <p lang="ru" class="adm-muted"><span class="adm-lang">RU</span> {{ shown(r, 'ru') }}</p>
+          </div>
+          <div class="adm-row-actions">
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="edit(r)">შეცვლა</button>
+            @if (r.override) {
+              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="reset(r)">საწყისის დაბრუნება</button>
+            }
+          </div>
+        }
+      </article>
+    } @empty {
+      <div class="adm-empty">ვერაფერი მოიძებნა.</div>
+    }
+  </section>
+</div>

@@ -1,7 +1,12 @@
-<a class="skip-link" href="#main">{{ t().common.skip }}</a>
-<app-header />
-<main id="main">
+@if (!isAdmin()) {
+  <a class="skip-link" href="#main">{{ t().common.skip }}</a>
+  <app-header />
+}
+<!-- One router outlet for both layouts; the admin panel brings its own <main>. -->
+<div id="main" [attr.role]="isAdmin() ? null : 'main'" [class.admin-root]="isAdmin()">
   <router-outlet />
-</main>
-<app-footer />
-<app-tab-bar />
+</div>
+@if (!isAdmin()) {
+  <app-footer />
+  <app-tab-bar />
+}

@@ -1,0 +1,49 @@
+<div class="adm-field adm-loc" [class.has-error]="invalid('ka')">
+  <div class="adm-loc-head">
+    <label class="adm-label" [for]="id + '-' + active()">
+      {{ label() }} @if (required()) { <span class="adm-req" aria-label="სავალდებულო">*</span> }
+    </label>
+    <div class="adm-loc-tabs" role="tablist" [attr.aria-label]="label() + ' — ენა'">
+      @for (l of langs; track l.code) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="active() === l.code"
+          [class.active]="active() === l.code"
+          (click)="active.set(l.code)"
+        >
+          <span class="dot" [class.on]="filled(l.code)" aria-hidden="true"></span>{{ l.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @for (l of langs; track l.code) {
+    @if (active() === l.code) {
+      @if (rows() > 0) {
+        <textarea
+          class="adm-input"
+          [id]="id + '-' + l.code"
+          [rows]="rows()"
+          [formControl]="group().controls[l.code]"
+          [attr.lang]="l.code"
+          [placeholder]="l.code === 'ka' ? '' : 'ცარიელი → საიტზე ქართული ტექსტი გამოჩნდება'"
+        ></textarea>
+      } @else {
+        <input
+          class="adm-input"
+          [id]="id + '-' + l.code"
+          [formControl]="group().controls[l.code]"
+          [attr.lang]="l.code"
+          [placeholder]="l.code === 'ka' ? '' : 'ცარიელი → საიტზე ქართული ტექსტი გამოჩნდება'"
+        />
+      }
+    }
+  }
+  @if (invalid('ka')) {
+    <p class="adm-error-text">ქართული ტექსტი სავალდებულოა.</p>
+  }
+  @if (hint()) {
+    <p class="adm-hint">{{ hint() }}</p>
+  }
+</div>

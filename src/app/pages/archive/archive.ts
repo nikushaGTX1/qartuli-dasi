@@ -1,17 +1,8 @@
 import { Component, DOCUMENT, ElementRef, HostListener, OnDestroy, afterNextRender, computed, inject, Injector, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { ARCHIVE, VideoKind, youtubeId } from '../../core/archive';
-import { I18n, loc } from '../../core/i18n/i18n.service';
-
-interface VideoCard {
-  title: string;
-  show: string;
-  channel: string;
-  date: string;
-  kind: VideoKind;
-  id: string | null;
-  thumb: string;
-}
+import { VideoKind } from '../../core/archive';
+import { I18n } from '../../core/i18n/i18n.service';
+import { VideoCard, VideosService } from '../../core/videos.service';
 
 const PAGE_SIZE = 9;
 
@@ -34,21 +25,9 @@ export class Archive implements OnDestroy {
   readonly active = signal<VideoKind | null>(null);
   readonly shown = signal(PAGE_SIZE);
 
-  private readonly cards = computed<VideoCard[]>(() => {
-    const lang = this.i18n.lang();
-    return ARCHIVE.map((v) => {
-      const id = youtubeId(v.youtube);
-      return {
-        title: loc(v.title, lang),
-        show: loc(v.show, lang),
-        channel: loc(v.channel, lang),
-        date: loc(v.date, lang),
-        kind: v.kind,
-        id,
-        thumb: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : 'images/video-placeholder.svg',
-      };
-    });
-  });
+  private readonly videos = inject(VideosService);
+  private readonly cards = this.videos.cards;
+  readonly loading = this.videos.loading;
 
   readonly filtered = computed(() => {
     const k = this.active();

@@ -1,0 +1,72 @@
+<div class="adm" [class.menu-open]="menuOpen()">
+  <aside class="adm-side" id="adm-side" aria-label="ადმინ მენიუ">
+    <a routerLink="/admin" class="adm-brand">
+      <img src="logo.png" alt="" width="40" height="40" />
+      <span>
+        <strong>ქართული დასი</strong>
+        <small>ადმინ პანელი</small>
+      </span>
+    </a>
+    <nav class="adm-nav">
+      @for (g of groups; track g.title) {
+        @if (visible(g.items).length) {
+          @if (g.title) {
+            <p class="adm-nav-title">{{ g.title }}</p>
+          }
+          @for (item of visible(g.items); track item.path) {
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: !!item.exact }"
+              ariaCurrentWhenActive="page"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" [attr.d]="item.icon" /></svg>
+              {{ item.label }}
+            </a>
+          }
+        }
+      }
+    </nav>
+    <a href="/" target="_blank" rel="noopener" class="adm-site-link">
+      საიტის ნახვა ↗<span class="adm-visually-hidden"> (ახალ ფანჯარაში)</span>
+    </a>
+  </aside>
+  <button type="button" class="adm-backdrop" aria-label="მენიუს დახურვა" tabindex="-1" (click)="menuOpen.set(false)"></button>
+
+  <div class="adm-main">
+    <header class="adm-top">
+      <button
+        type="button"
+        class="adm-burger"
+        aria-controls="adm-side"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="მენიუ"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" /></svg>
+      </button>
+      <div class="adm-user">
+        @if (auth.user(); as u) {
+          <span class="adm-avatar" aria-hidden="true">{{ u.displayName.charAt(0) }}</span>
+          <span class="adm-user-text">
+            <strong>{{ u.displayName }}</strong>
+            <small>{{ roleLabel() }}</small>
+          </span>
+        }
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="auth.logout()">გასვლა</button>
+      </div>
+    </header>
+    <main class="adm-content" id="adm-content">
+      <router-outlet />
+    </main>
+  </div>
+
+  <div class="adm-toasts" aria-live="polite">
+    @for (t of toasts.toasts(); track t.id) {
+      <div class="adm-toast" [class.error]="t.kind === 'error'" [attr.role]="t.kind === 'error' ? 'alert' : 'status'">
+        <span>{{ t.text }}</span>
+        <button type="button" aria-label="დახურვა" (click)="toasts.dismiss(t.id)">×</button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<a routerLink="/admin/news" class="adm-back-link">← სიახლეები</a>
+<div class="adm-page-head">
+  <h1>{{ articleId() ? 'სიახლის რედაქტირება' : 'ახალი სიახლე' }}</h1>
+  @if (articleId() && form.controls.isPublished.value) {
+    <a [href]="'/news/' + articleId()" target="_blank" rel="noopener" class="adm-btn adm-btn-ghost">საიტზე ნახვა ↗</a>
+  }
+</div>
+
+@if (error()) {
+  <p class="adm-alert error">{{ error() }}</p>
+} @else if (loading()) {
+  <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" class="adm-edit" novalidate>
+    <div class="adm-edit-main adm-card">
+      <adm-loc-field [group]="form.controls.title" label="სათაური" [required]="true" />
+      <adm-loc-field
+        [group]="form.controls.summary"
+        label="მოკლე აღწერა"
+        [rows]="3"
+        hint="ჩანს სიახლეების სიაში, ბარათზე."
+      />
+      <adm-loc-field
+        [group]="form.controls.body"
+        label="სრული ტექსტი"
+        [rows]="14"
+        hint="აბზაცები გამოყავით ცარიელი ხაზით."
+      />
+    </div>
+
+    <aside class="adm-edit-side">
+      <div class="adm-card">
+        <div class="adm-field">
+          <span class="adm-label">სტატუსი</span>
+          <label class="adm-switch">
+            <input type="checkbox" formControlName="isPublished" />
+            <span class="track" aria-hidden="true"></span>
+            {{ form.controls.isPublished.value ? 'გამოქვეყნებულია — ჩანს საიტზე' : 'მონახაზი — საიტზე არ ჩანს' }}
+          </label>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="news-category">კატეგორია</label>
+          <select id="news-category" class="adm-input" formControlName="category">
+            @for (c of categories; track c.value) {
+              <option [value]="c.value">{{ c.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="news-date">თარიღი</label>
+          <input id="news-date" class="adm-input" type="date" formControlName="publishedOn" />
+        </div>
+      </div>
+      <div class="adm-card">
+        <adm-image-field [control]="form.controls.coverImageUrl" label="მთავარი სურათი" />
+      </div>
+      <div class="adm-edit-actions">
+        <button type="submit" class="adm-btn adm-btn-primary adm-btn-block" [disabled]="saving()">
+          @if (saving()) { <span class="adm-spinner"></span> } შენახვა
+        </button>
+        @if (!form.controls.isPublished.value) {
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-block" [disabled]="saving()" (click)="save(true)">
+            შენახვა და გამოქვეყნება
+          </button>
+        }
+      </div>
+    </aside>
+  </form>
+}

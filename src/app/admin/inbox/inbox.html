@@ -1,0 +1,67 @@
+<div class="adm-page-head">
+  <div>
+    <h1>განაცხადები და წერილები</h1>
+    <p class="adm-muted">საიტის ფორმებიდან შემოსული: გაწევრიანება, კონტაქტი, სიახლეების გამოწერა.</p>
+  </div>
+  @if (list().length) {
+    <button type="button" class="adm-btn adm-btn-ghost" (click)="exportCsv()">Excel-ში ჩამოტვირთვა (CSV)</button>
+  }
+</div>
+
+<div class="adm-tabs" role="tablist">
+  @for (t of tabs; track t.id) {
+    <button type="button" role="tab" [attr.aria-selected]="tab() === t.id" [class.active]="tab() === t.id" (click)="tab.set(t.id); openId.set(null)">
+      {{ t.label }} @if (unread()[t.id]) { <span class="adm-count">{{ unread()[t.id] }}</span> }
+    </button>
+  }
+</div>
+
+@if (error()) {
+  <p class="adm-alert error">{{ error() }}</p>
+} @else if (items() === null) {
+  <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+} @else {
+  <ul class="adm-rows">
+    @for (s of list(); track s.id) {
+      <li class="adm-row adm-inbox-row" [class.unread]="!s.isRead && s.type !== 'newsletter'">
+        <div class="adm-row-main">
+          @if (s.type === 'newsletter') {
+            <span class="adm-row-title static">{{ s.email }}</span>
+            <div class="adm-row-meta"><span>{{ formatDate(s.createdAt, true) }}</span></div>
+          } @else {
+            <button type="button" class="adm-row-title" [attr.aria-expanded]="openId() === s.id" (click)="toggle(s)">
+              @if (s.type === 'join') { {{ s.firstName }} {{ s.lastName }} } @else { {{ s.firstName }} — {{ s.subject || 'უთემოდ' }} }
+            </button>
+            <div class="adm-row-meta">
+              <span>{{ formatDate(s.createdAt, true) }}</span>
+              @if (s.region) { <span>{{ s.region }}</span> }
+              @if (s.phone) { <span>{{ s.phone }}</span> }
+              @if (s.email) { <span>{{ s.email }}</span> }
+            </div>
+            @if (openId() === s.id) {
+              <dl class="adm-details">
+                @if (s.phone) { <dt>ტელეფონი</dt><dd><a [href]="'tel:' + s.phone">{{ s.phone }}</a></dd> }
+                @if (s.email) { <dt>ელფოსტა</dt><dd><a [href]="'mailto:' + s.email">{{ s.email }}</a></dd> }
+                @if (s.region) { <dt>რეგიონი</dt><dd>{{ s.region }}</dd> }
+                @if (s.language) { <dt>საიტის ენა</dt><dd>{{ s.language }}</dd> }
+                @if (s.message) { <dt>შეტყობინება</dt><dd class="adm-pre">{{ s.message }}</dd> }
+              </dl>
+            }
+          }
+        </div>
+        <div class="adm-row-actions">
+          @if (s.type !== 'newsletter') {
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="setRead(s, !s.isRead)">
+              {{ s.isRead ? 'წაუკითხავად' : 'წაკითხულად' }}
+            </button>
+          }
+          <button type="button" class="adm-icon-btn danger" aria-label="წაშლა" (click)="remove(s)">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li class="adm-empty">აქ ჯერ არაფერია.</li>
+    }
+  </ul>
+}

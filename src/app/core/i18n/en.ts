@@ -24,6 +24,9 @@ export const en: Dict = {
     close: 'Close',
     hotline: 'Hotline',
     swipe: 'Swipe →',
+    sending: 'Sending…',
+    sendError: 'Could not send. Please check your connection and try again.',
+    tooMany: 'Too many attempts. Please try again in a few minutes.',
   },
 
   contact: {

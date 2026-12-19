@@ -1,0 +1,76 @@
+<div class="adm-page-head">
+  <div>
+    <h1>გუნდი და პოლიტიკოსები</h1>
+    <p class="adm-muted">თავმჯდომარე, პოლიტიკური საბჭო, გუნდის წევრები — სახელი, თანამდებობა, ფოტო, ბიოგრაფია.</p>
+  </div>
+  <button type="button" class="adm-btn adm-btn-primary" (click)="openNew()">+ წევრის დამატება</button>
+</div>
+
+<div class="adm-split" [class.with-panel]="editing() !== null">
+  <section>
+    @if (error()) {
+      <p class="adm-alert error">{{ error() }}</p>
+    } @else if (items() === null) {
+      <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+    } @else if (!items()!.length) {
+      <div class="adm-empty"><p>გუნდის წევრები ჯერ არ არის.</p></div>
+    } @else {
+      <ul class="adm-rows">
+        @for (m of items(); track m.id) {
+          <li class="adm-row" [class.selected]="editing() === m.id">
+            <div class="adm-thumb round">
+              @if (m.photoUrl) { <img [src]="src(m.photoUrl)" alt="" loading="lazy" /> } @else {
+                <span class="initial">{{ m.name.ka.charAt(0) }}</span>
+              }
+            </div>
+            <div class="adm-row-main">
+              <button type="button" class="adm-row-title" (click)="open(m)">{{ m.name.ka }}</button>
+              <div class="adm-row-meta">
+                @if (m.isChairman) { <span class="adm-badge red">თავმჯდომარე</span> }
+                @if (!m.isPublished) { <span class="adm-badge">დამალული</span> }
+                <span>{{ m.position.ka || '—' }}</span>
+              </div>
+            </div>
+            <div class="adm-row-actions">
+              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="open(m)">რედაქტირება</button>
+              <button type="button" class="adm-icon-btn danger" [attr.aria-label]="'წაშლა: ' + m.name.ka" (click)="remove(m)">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  @if (editing() !== null) {
+    <form class="adm-panel adm-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="adm-panel-head">
+        <h2>{{ editing() ? 'წევრის რედაქტირება' : 'ახალი წევრი' }}</h2>
+        <button type="button" class="adm-icon-btn" aria-label="დახურვა" (click)="close()">×</button>
+      </div>
+      <adm-image-field [control]="form.controls.photoUrl" label="ფოტო" [round]="true" hint="უმჯობესია კვადრატული პორტრეტი, მინ. 600×600." />
+      <adm-loc-field [group]="form.controls.name" label="სახელი და გვარი" [required]="true" />
+      <adm-loc-field [group]="form.controls.position" label="თანამდებობა" hint="მაგ.: „პარტიის თავმჯდომარე“" />
+      <adm-loc-field [group]="form.controls.bio" label="ბიოგრაფია" [rows]="8" />
+      <label class="adm-switch">
+        <input type="checkbox" formControlName="isChairman" /><span class="track" aria-hidden="true"></span>
+        თავმჯდომარე (ჩანს მთავარ გვერდზე; მხოლოდ ერთი)
+      </label>
+      <label class="adm-switch">
+        <input type="checkbox" formControlName="isPublished" /><span class="track" aria-hidden="true"></span>
+        ჩანს საიტზე
+      </label>
+      <div class="adm-field adm-narrow">
+        <label class="adm-label" for="t-order">რიგითობა</label>
+        <input id="t-order" class="adm-input" type="number" formControlName="sortOrder" />
+      </div>
+      <div class="adm-panel-actions">
+        <button type="button" class="adm-btn adm-btn-ghost" (click)="close()">გაუქმება</button>
+        <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving()">
+          @if (saving()) { <span class="adm-spinner"></span> } შენახვა
+        </button>
+      </div>
+    </form>
+  }
+</div>

@@ -1,0 +1,70 @@
+<div class="adm-page-head">
+  <div>
+    <h1>ფოტოები</h1>
+    <p class="adm-muted">ღონისძიებების, შეხვედრების და აქციების ფოტოები.</p>
+  </div>
+  <button type="button" class="adm-btn adm-btn-primary" (click)="openNew()">+ ფოტოს დამატება</button>
+</div>
+
+<div class="adm-split" [class.with-panel]="editing() !== null">
+  <section>
+    @if (error()) {
+      <p class="adm-alert error">{{ error() }}</p>
+    } @else if (items() === null) {
+      <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+    } @else if (!items()!.length) {
+      <div class="adm-empty"><p>ფოტოები ჯერ არ არის.</p></div>
+    } @else {
+      <ul class="adm-gallery">
+        @for (p of items(); track p.id) {
+          <li [class.selected]="editing() === p.id" [class.hidden-item]="!p.isPublished">
+            <button type="button" class="adm-gallery-img" (click)="open(p)" [attr.aria-label]="'რედაქტირება: ' + (p.caption.ka || 'ფოტო')">
+              <img [src]="p.thumbUrl || p.imageUrl" alt="" loading="lazy" />
+            </button>
+            <div class="adm-gallery-meta">
+              <span class="cap">{{ p.caption.ka || '—' }}</span>
+              <button type="button" class="adm-icon-btn danger" [attr.aria-label]="'წაშლა: ' + (p.caption.ka || 'ფოტო')" (click)="remove(p)">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+            @if (!p.isPublished) { <span class="adm-badge floating">დამალული</span> }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  @if (editing() !== null) {
+    <form class="adm-panel adm-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="adm-panel-head">
+        <h2>{{ editing() ? 'ფოტოს რედაქტირება' : 'ახალი ფოტო' }}</h2>
+        <button type="button" class="adm-icon-btn" aria-label="დახურვა" (click)="close()">×</button>
+      </div>
+      <adm-image-field [control]="form.controls.imageUrl" [thumbControl]="form.controls.thumbUrl" label="ფოტო *" />
+      @if (form.controls.imageUrl.invalid && form.controls.imageUrl.touched) {
+        <p class="adm-error-text">ატვირთეთ ფოტო.</p>
+      }
+      <adm-loc-field [group]="form.controls.caption" label="წარწერა" />
+      <div class="adm-grid-2">
+        <div class="adm-field">
+          <label class="adm-label" for="p-date">გადაღების თარიღი</label>
+          <input id="p-date" class="adm-input" type="date" formControlName="takenOn" />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="p-order">რიგითობა</label>
+          <input id="p-order" class="adm-input" type="number" formControlName="sortOrder" />
+        </div>
+      </div>
+      <label class="adm-switch">
+        <input type="checkbox" formControlName="isPublished" /><span class="track" aria-hidden="true"></span>
+        ჩანს საიტზე
+      </label>
+      <div class="adm-panel-actions">
+        <button type="button" class="adm-btn adm-btn-ghost" (click)="close()">გაუქმება</button>
+        <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving()">
+          @if (saving()) { <span class="adm-spinner"></span> } შენახვა
+        </button>
+      </div>
+    </form>
+  }
+</div>

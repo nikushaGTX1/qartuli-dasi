@@ -1,0 +1,64 @@
+<div class="adm-page-head">
+  <div>
+    <h1>სიახლეები</h1>
+    <p class="adm-muted">მონახაზი საიტზე არ ჩანს, სანამ არ გამოაქვეყნებთ.</p>
+  </div>
+  <a routerLink="/admin/news/new" class="adm-btn adm-btn-primary">+ ახალი სიახლე</a>
+</div>
+
+<div class="adm-toolbar">
+  <input
+    class="adm-input adm-search"
+    type="search"
+    placeholder="ძებნა სათაურით…"
+    aria-label="ძებნა სათაურით"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+  />
+  <div class="adm-seg" role="group" aria-label="სტატუსი">
+    <button type="button" [class.active]="status() === 'all'" (click)="status.set('all')">ყველა</button>
+    <button type="button" [class.active]="status() === 'published'" (click)="status.set('published')">გამოქვეყნებული</button>
+    <button type="button" [class.active]="status() === 'draft'" (click)="status.set('draft')">მონახაზი</button>
+  </div>
+</div>
+
+@if (error()) {
+  <p class="adm-alert error">{{ error() }}</p>
+} @else if (items() === null) {
+  <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+} @else if (!filtered().length) {
+  <div class="adm-empty">
+    @if (items()!.length) { ვერაფერი მოიძებნა. } @else {
+      <p>სიახლეები ჯერ არ არის.</p>
+      <a routerLink="/admin/news/new" class="adm-btn adm-btn-primary">დაამატეთ პირველი</a>
+    }
+  </div>
+} @else {
+  <ul class="adm-rows">
+    @for (n of filtered(); track n.id) {
+      <li class="adm-row">
+        <div class="adm-thumb">
+          @if (n.coverImageUrl) { <img [src]="n.coverImageUrl" alt="" loading="lazy" /> }
+        </div>
+        <div class="adm-row-main">
+          <a [routerLink]="['/admin/news', n.id]" class="adm-row-title">{{ n.title.ka || '(უსათაურო)' }}</a>
+          <div class="adm-row-meta">
+            <span class="adm-badge" [class.ok]="n.isPublished">{{ n.isPublished ? 'გამოქვეყნებული' : 'მონახაზი' }}</span>
+            <span>{{ categoryLabel(n.category) }}</span>
+            <span>{{ formatDate(n.publishedOn) }}</span>
+            @if (!n.title.en || !n.title.ru) { <span class="adm-warn-text" title="თარგმანი აკლია">⚠ თარგმანი აკლია</span> }
+          </div>
+        </div>
+        <div class="adm-row-actions">
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="togglePublished(n)">
+            {{ n.isPublished ? 'დამალვა' : 'გამოქვეყნება' }}
+          </button>
+          <a [routerLink]="['/admin/news', n.id]" class="adm-btn adm-btn-ghost adm-btn-sm">რედაქტირება</a>
+          <button type="button" class="adm-icon-btn danger" [attr.aria-label]="'წაშლა: ' + n.title.ka" (click)="remove(n)">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+}

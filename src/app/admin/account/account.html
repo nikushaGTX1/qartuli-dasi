@@ -1,0 +1,32 @@
+<div class="adm-page-head">
+  <div>
+    <h1>ჩემი ანგარიში</h1>
+    @if (auth.user(); as u) {
+      <p class="adm-muted">{{ u.displayName }} · {{ u.email }}</p>
+    }
+  </div>
+</div>
+
+<form class="adm-card adm-form-narrow" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <h2 class="adm-h3">პაროლის შეცვლა</h2>
+  <input type="email" class="adm-visually-hidden" [value]="auth.user()?.email ?? ''" autocomplete="username" tabindex="-1" aria-hidden="true" readonly />
+  <div class="adm-field" [class.has-error]="form.controls.currentPassword.invalid && form.controls.currentPassword.touched">
+    <label class="adm-label" for="a-cur">ამჟამინდელი პაროლი</label>
+    <input id="a-cur" class="adm-input" type="password" formControlName="currentPassword" autocomplete="current-password" />
+  </div>
+  <div class="adm-field" [class.has-error]="form.controls.newPassword.invalid && form.controls.newPassword.touched">
+    <label class="adm-label" for="a-new">ახალი პაროლი</label>
+    <input id="a-new" class="adm-input" type="password" formControlName="newPassword" autocomplete="new-password" />
+    <p class="adm-hint">მინ. 10 სიმბოლო, ასოები და ციფრები. უმჯობესია 3–4 შემთხვევითი სიტყვა.</p>
+  </div>
+  <div class="adm-field" [class.has-error]="form.hasError('mismatch') && form.controls.repeat.touched">
+    <label class="adm-label" for="a-rep">გაიმეორეთ ახალი პაროლი</label>
+    <input id="a-rep" class="adm-input" type="password" formControlName="repeat" autocomplete="new-password" />
+    @if (form.hasError('mismatch') && form.controls.repeat.touched) {
+      <p class="adm-error-text">პაროლები არ ემთხვევა.</p>
+    }
+  </div>
+  <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving()">
+    @if (saving()) { <span class="adm-spinner"></span> } პაროლის შეცვლა
+  </button>
+</form>

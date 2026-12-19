@@ -1,6 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsApi } from '../../core/forms-api.service';
 import { I18n } from '../../core/i18n/i18n.service';
-import { PARTY } from '../../core/site-data';
+import { SiteContent } from '../../core/site-content.service';
 
 interface FooterColumn {
   title: string;
@@ -14,7 +15,7 @@ interface FooterColumn {
   standalone: false,
 })
 export class Footer {
-  readonly party = PARTY;
+  readonly party = inject(SiteContent).party;
   readonly year = new Date().getFullYear();
 
   readonly t = inject(I18n).dict;
@@ -44,17 +45,30 @@ export class Footer {
     ];
   });
 
-  newsletterSent = false;
+  private readonly forms = inject(FormsApi);
+  readonly newsletterSent = signal(false);
+  readonly newsletterSending = signal(false);
+  readonly newsletterError = signal('');
 
-  subscribe(event: Event): void {
+  async subscribe(event: Event): Promise<void> {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
     const email = (form.elements.namedItem('email') as HTMLInputElement | null)?.value ?? '';
+    const website = (form.elements.namedItem('website') as HTMLInputElement | null)?.value ?? '';
     if (!email.trim() || !form.checkValidity()) {
       form.reportValidity();
       return;
     }
-    // TODO: connect to the newsletter API
-    this.newsletterSent = true;
+    if (this.newsletterSending()) return;
+    this.newsletterSending.set(true);
+    this.newsletterError.set('');
+    try {
+      await this.forms.newsletter({ email: email.trim(), website });
+      this.newsletterSent.set(true);
+    } catch (err) {
+      this.newsletterError.set(this.forms.errorText(err));
+    } finally {
+      this.newsletterSending.set(false);
+    }
   }
 }

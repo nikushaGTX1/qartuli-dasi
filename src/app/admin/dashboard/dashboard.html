@@ -1,0 +1,55 @@
+<div class="adm-page-head">
+  <div>
+    <h1>გამარჯობა{{ auth.user() ? ', ' + auth.user()!.displayName : '' }}</h1>
+    <p class="adm-muted">აქედან მართავთ საიტის ყველა ტექსტს, სურათს, სიახლეს და ვიდეოს.</p>
+  </div>
+  <a routerLink="/admin/news/new" class="adm-btn adm-btn-primary">+ ახალი სიახლე</a>
+</div>
+
+@if (error()) {
+  <p class="adm-alert error">{{ error() }}</p>
+}
+
+@if (stats(); as s) {
+  @if (s.unreadJoin || s.unreadContact) {
+    <a routerLink="/admin/inbox" class="adm-alert info adm-alert-link">
+      📬 გაქვთ <strong>{{ s.unreadJoin }}</strong> ახალი გაწევრიანების განაცხადი და
+      <strong>{{ s.unreadContact }}</strong> წაუკითხავი წერილი →
+    </a>
+  }
+  <div class="adm-stats">
+    <a routerLink="/admin/news" class="adm-stat">
+      <span class="num">{{ s.news }}</span><span class="label">სიახლე</span>
+      @if (s.newsDrafts) { <span class="sub">{{ s.newsDrafts }} მონახაზი</span> }
+    </a>
+    <a routerLink="/admin/videos" class="adm-stat"><span class="num">{{ s.videos }}</span><span class="label">ვიდეო</span></a>
+    <a routerLink="/admin/photos" class="adm-stat"><span class="num">{{ s.photos }}</span><span class="label">ფოტო</span></a>
+    <a routerLink="/admin/team" class="adm-stat"><span class="num">{{ s.team }}</span><span class="label">გუნდის წევრი</span></a>
+    <a routerLink="/admin/inbox" class="adm-stat"><span class="num">{{ s.unreadJoin }}</span><span class="label">ახალი განაცხადი</span></a>
+    <a routerLink="/admin/inbox" class="adm-stat"><span class="num">{{ s.subscribers }}</span><span class="label">გამომწერი</span></a>
+  </div>
+} @else if (!error()) {
+  <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+}
+
+<h2 class="adm-h2">სწრაფი მოქმედებები</h2>
+<div class="adm-quick">
+  <a routerLink="/admin/news/new" class="adm-card adm-quick-item">
+    <strong>სიახლის დამატება</strong><span>განცხადება, შეხვედრა, რეგიონული ვიზიტი</span>
+  </a>
+  <a routerLink="/admin/videos" class="adm-card adm-quick-item">
+    <strong>ვიდეოს დამატება არქივში</strong><span>YouTube ბმულით — ინტერვიუ, დებატები</span>
+  </a>
+  <a routerLink="/admin/team" class="adm-card adm-quick-item">
+    <strong>თავმჯდომარე და გუნდი</strong><span>სახელები, თანამდებობები, ფოტოები, ბიოგრაფია</span>
+  </a>
+  <a routerLink="/admin/texts" class="adm-card adm-quick-item">
+    <strong>საიტის ტექსტების შეცვლა</strong><span>მთავარი გვერდი, პროგრამა, ისტორია — 3 ენაზე</span>
+  </a>
+  <a routerLink="/admin/settings" class="adm-card adm-quick-item">
+    <strong>ტელეფონი, ელფოსტა, სოც. ქსელები</strong><span>ბმულები Facebook, Instagram, YouTube, TikTok</span>
+  </a>
+  <a routerLink="/admin/photos" class="adm-card adm-quick-item">
+    <strong>ფოტოების ატვირთვა</strong><span>ღონისძიებების ფოტოგალერეა</span>
+  </a>
+</div>

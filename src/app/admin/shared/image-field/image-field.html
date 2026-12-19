@@ -1,0 +1,42 @@
+<div class="adm-field">
+  <span class="adm-label">{{ label() }}</span>
+  <div
+    class="adm-image"
+    [class.round]="round()"
+    [class.drag]="dragOver()"
+    (dragover)="$event.preventDefault(); dragOver.set(true)"
+    (dragleave)="dragOver.set(false)"
+    (drop)="onDrop($event)"
+  >
+    @if (control().value; as src) {
+      <img [src]="assetUrl(thumbControl()?.value || src)" alt="" class="adm-image-preview" />
+    } @else {
+      <div class="adm-image-empty" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M19 5v14H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-4.86 8.86-3 3.87L9 13.14 6 17h12l-3.86-5.14Z"/></svg>
+        <span>გადმოიტანეთ სურათი აქ</span>
+      </div>
+    }
+    @if (uploading()) {
+      <div class="adm-image-busy"><span class="adm-spinner"></span> იტვირთება…</div>
+    }
+  </div>
+  <div class="adm-image-actions">
+    <label class="adm-btn adm-btn-ghost adm-btn-sm" [for]="id">
+      {{ control().value ? 'შეცვლა' : 'სურათის არჩევა' }}
+    </label>
+    <input
+      type="file"
+      class="adm-visually-hidden"
+      [id]="id"
+      accept="image/jpeg,image/png,image/webp,image/gif"
+      [disabled]="uploading()"
+      (change)="onPick($event)"
+    />
+    @if (control().value) {
+      <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm danger" (click)="clear()">წაშლა</button>
+    }
+  </div>
+  @if (hint()) {
+    <p class="adm-hint">{{ hint() }}</p>
+  }
+</div>

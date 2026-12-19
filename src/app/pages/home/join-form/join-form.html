@@ -36,7 +36,7 @@
             <label for="region">{{ t().join.region }}</label>
             <select id="region" formControlName="region" [attr.aria-invalid]="showError('region')">
               <option value="" disabled>{{ t().join.regionPick }}</option>
-              @for (r of t().regions.list; track $index) { <option [value]="r.region">{{ r.region }}</option> }
+              @for (r of regions(); track $index) { <option [value]="r.region">{{ r.region }}</option> }
             </select>
             @if (showError('region')) { <span class="error">{{ t().join.errors.region }}</span> }
           </div>
@@ -49,7 +49,12 @@
             @if (showError('consent')) { <span class="error">{{ t().join.errors.consent }}</span> }
           </div>
 
-          <button type="submit" class="submit full">{{ t().join.submit }}</button>
+          <div class="hp" aria-hidden="true">
+            <label for="join-website">Website</label>
+            <input id="join-website" type="text" formControlName="website" tabindex="-1" autocomplete="off">
+          </div>
+          @if (error()) { <p class="error full" role="alert">{{ error() }}</p> }
+          <button type="submit" class="submit full" [disabled]="sending()">{{ sending() ? t().common.sending : t().join.submit }}</button>
         </form>
       }
     </div>

@@ -6,24 +6,39 @@
 <section class="section">
   <div class="container">
     <div class="chair">
-      @if (chairmanPhoto) {
+      @if (chairman().photo) {
         <picture class="chair-photo-wrap">
-        <source media="(max-width: 768px)" [attr.srcset]="face">
-        <img [src]="chairmanPhoto" [alt]="t().chairman.name" class="chair-photo" width="1000" height="1000">
-      </picture>
+          <source media="(max-width: 768px)" [attr.srcset]="chairman().face">
+          <img [src]="chairman().photo" [alt]="chairman().name" class="chair-photo" width="1000" height="1000">
+        </picture>
       } @else {
         <div class="chair-photo photo-placeholder logo-placeholder"><img src="logo.png" alt=""></div>
       }
       <div class="chair-text">
         <span class="eyebrow">{{ t().chairman.short }}</span>
-        <h2>{{ t().chairman.name }}</h2>
-        <span class="role">{{ t().chairman.role }}</span>
-        <p>{{ t().chairman.bio }}</p>
+        <h2>{{ chairman().name }}</h2>
+        <span class="role">{{ chairman().role }}</span>
+        <p class="bio">{{ chairman().bio }}</p>
       </div>
     </div>
 
     <div class="section-head head"><h2 class="section-title">{{ t().team.boardTitle }}</h2></div>
     <ul class="grid">
+      @if (members(); as list) {
+        @for (m of list; track $index) {
+          <li class="member">
+            @if (m.photo) {
+              <img class="photo" [src]="m.photo" [alt]="m.name" loading="lazy" width="320" height="320">
+            } @else {
+              <div class="photo photo-placeholder" aria-hidden="true">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              </div>
+            }
+            <strong>{{ m.name }}</strong>
+            <span>{{ m.role }}</span>
+          </li>
+        }
+      } @else {
       @for (role of t().team.roles; track $index) {
         <li class="member">
           <div class="photo photo-placeholder" aria-hidden="true">
@@ -32,6 +47,7 @@
           <strong>{{ t().team.namePlaceholder }}</strong>
           <span>{{ role }}</span>
         </li>
+      }
       }
     </ul>
   </div>

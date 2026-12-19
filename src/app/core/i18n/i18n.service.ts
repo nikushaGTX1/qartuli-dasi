@@ -1,8 +1,10 @@
-import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Dict, ka } from './ka';
 import { en } from './en';
 import { ru } from './ru';
+import { applyOverrides } from './text-paths';
+import { SiteContent } from '../site-content.service';
 
 export type Lang = 'ka' | 'en' | 'ru';
 
@@ -34,14 +36,25 @@ export class I18n {
   private readonly titleService = inject(Title);
 
   readonly languages = LANGUAGES;
-  readonly lang = signal<Lang>(this.initialLang());
-  /** All texts of the current language. Templates use it as t().section.key */
-  readonly dict = computed(() => DICTS[this.lang()]);
+  private readonly content = inject(SiteContent);
 
-  private titleKey: TitleKey = 'home';
+  readonly lang = signal<Lang>(this.initialLang());
+  /**
+   * All texts of the current language, with the changes made in the admin panel applied.
+   * Templates use it as t().section.key
+   */
+  readonly dict = computed(() => applyOverrides(DICTS[this.lang()], this.content.texts(), this.lang()));
+
+  /** null while an admin page sets its own title. */
+  private titleKey: TitleKey | null = 'home';
 
   constructor() {
     this.doc.documentElement.lang = this.lang();
+    // Edited texts arrive after the page opens: refresh the tab title then.
+    effect(() => {
+      this.dict();
+      untracked(() => this.applyTitle());
+    });
   }
 
   setLang(lang: Lang): void {
@@ -57,12 +70,13 @@ export class I18n {
   }
 
   /** Called by the router (TitleStrategy) on every navigation. */
-  setTitle(key: TitleKey): void {
+  setTitle(key: TitleKey | null): void {
     this.titleKey = key;
     this.applyTitle();
   }
 
   private applyTitle(): void {
+    if (this.titleKey === null) return;
     const d = this.dict();
     const page = d.titles[this.titleKey];
     this.titleService.setTitle(this.titleKey === 'home' ? page : `${page} — ${d.brand.name}`);

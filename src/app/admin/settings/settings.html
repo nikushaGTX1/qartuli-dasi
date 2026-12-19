@@ -1,0 +1,63 @@
+<div class="adm-page-head">
+  <div>
+    <h1>კონტაქტი და სოციალური ქსელები</h1>
+    <p class="adm-muted">ჩანს საიტის ზედა ზოლში, ფუტერში და კონტაქტის გვერდზე. მისამართის და სამუშაო საათების ტექსტი იცვლება „საიტის ტექსტებში“.</p>
+  </div>
+</div>
+
+@if (error()) {
+  <p class="adm-alert error">{{ error() }}</p>
+} @else if (loading()) {
+  <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" class="adm-form-narrow" novalidate>
+    <div class="adm-card">
+      <h2 class="adm-h3">კონტაქტი</h2>
+      <div class="adm-grid-2">
+        <div class="adm-field" [class.has-error]="form.controls.phone.invalid && form.controls.phone.touched">
+          <label class="adm-label" for="s-phone">ცხელი ხაზი <span class="adm-req">*</span></label>
+          <input id="s-phone" class="adm-input" type="tel" formControlName="phone" />
+        </div>
+        <div class="adm-field" [class.has-error]="form.controls.email.invalid && form.controls.email.touched">
+          <label class="adm-label" for="s-email">ელფოსტა</label>
+          <input id="s-email" class="adm-input" type="email" formControlName="email" placeholder="info@kartulidasi.ge" />
+          @if (form.controls.email.invalid && form.controls.email.touched) {
+            <p class="adm-error-text">ელფოსტის ფორმატი არასწორია.</p>
+          }
+        </div>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label" for="s-map">მისამართი რუკისთვის</label>
+        <input id="s-map" class="adm-input" formControlName="mapQuery" />
+        <p class="adm-hint">
+          Google Maps ამ მისამართს აჩვენებს კონტაქტის გვერდზე.
+          @if (mapPreview()) { <a [href]="mapPreview()" target="_blank" rel="noopener">შემოწმება რუკაზე ↗</a> }
+        </p>
+      </div>
+    </div>
+
+    <div class="adm-card">
+      <h2 class="adm-h3">სოციალური ქსელები</h2>
+      @for (s of socials; track s.key) {
+        <div class="adm-field" [class.has-error]="form.get(s.key)!.invalid && form.get(s.key)!.touched">
+          <label class="adm-label" [for]="'s-' + s.key">{{ s.name }}</label>
+          <div class="adm-input-row">
+            <input [id]="'s-' + s.key" class="adm-input" type="url" [formControlName]="s.key" [placeholder]="s.example" />
+            @if (form.get(s.key)!.value && form.get(s.key)!.valid) {
+              <a class="adm-btn adm-btn-ghost adm-btn-sm" [href]="form.get(s.key)!.value" target="_blank" rel="noopener">გახსნა ↗</a>
+            }
+          </div>
+          @if (form.get(s.key)!.invalid && form.get(s.key)!.touched) {
+            <p class="adm-error-text">ბმული უნდა იწყებოდეს https://-ით</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="adm-sticky-actions">
+      <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving() || form.pristine">
+        @if (saving()) { <span class="adm-spinner"></span> } ცვლილებების შენახვა
+      </button>
+    </div>
+  </form>
+}

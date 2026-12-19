@@ -1,5 +1,5 @@
 <ul [class]="'social ' + variant()">
-  @for (s of links; track s.name) {
+  @for (s of links(); track s.name) {
     <li>
       <a [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="s.name + ' (' + t().common.newWindow + ')'" [class]="'link ' + s.icon">
         <span class="icon" aria-hidden="true">

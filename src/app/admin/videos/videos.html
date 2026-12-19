@@ -1,0 +1,91 @@
+<div class="adm-page-head">
+  <div>
+    <h1>ვიდეო არქივი</h1>
+    <p class="adm-muted">ტელეგადაცემები, ინტერვიუები, დებატები — ჩასვით YouTube ბმული.</p>
+  </div>
+  <button type="button" class="adm-btn adm-btn-primary" (click)="openNew()">+ ვიდეოს დამატება</button>
+</div>
+
+<div class="adm-split" [class.with-panel]="editing() !== null">
+  <section>
+    @if (error()) {
+      <p class="adm-alert error">{{ error() }}</p>
+    } @else if (items() === null) {
+      <div class="adm-loading"><span class="adm-spinner"></span> იტვირთება…</div>
+    } @else if (!items()!.length) {
+      <div class="adm-empty"><p>ვიდეოები ჯერ არ არის.</p></div>
+    } @else {
+      <ul class="adm-rows">
+        @for (v of items(); track v.id) {
+          <li class="adm-row" [class.selected]="editing() === v.id">
+            <div class="adm-thumb wide">
+              @if (youtubeId(v.youtubeUrl); as yt) {
+                <img [src]="'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg'" alt="" loading="lazy" />
+              }
+            </div>
+            <div class="adm-row-main">
+              <button type="button" class="adm-row-title" (click)="open(v)">{{ v.title.ka }}</button>
+              <div class="adm-row-meta">
+                @if (!v.isPublished) { <span class="adm-badge">დამალული</span> }
+                <span>{{ kindLabel(v.kind) }}</span>
+                @if (v.show.ka) { <span>{{ v.show.ka }}</span> }
+                @if (v.channel.ka) { <span>{{ v.channel.ka }}</span> }
+                <span>{{ formatDate(v.airedOn) }}</span>
+              </div>
+            </div>
+            <div class="adm-row-actions">
+              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="open(v)">რედაქტირება</button>
+              <button type="button" class="adm-icon-btn danger" [attr.aria-label]="'წაშლა: ' + v.title.ka" (click)="remove(v)">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  @if (editing() !== null) {
+    <form class="adm-panel adm-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="adm-panel-head">
+        <h2>{{ editing() ? 'ვიდეოს რედაქტირება' : 'ახალი ვიდეო' }}</h2>
+        <button type="button" class="adm-icon-btn" aria-label="დახურვა" (click)="close()">×</button>
+      </div>
+      <div class="adm-field" [class.has-error]="form.controls.youtubeUrl.invalid && form.controls.youtubeUrl.touched">
+        <label class="adm-label" for="v-url">YouTube ბმული <span class="adm-req">*</span></label>
+        <input id="v-url" class="adm-input" formControlName="youtubeUrl" placeholder="https://www.youtube.com/watch?v=…" />
+        @if (form.controls.youtubeUrl.invalid && form.controls.youtubeUrl.touched) {
+          <p class="adm-error-text">ჩასვით YouTube-ის ვიდეოს ბმული.</p>
+        }
+      </div>
+      @if (youtubeId(form.controls.youtubeUrl.value); as yt) {
+        <img class="adm-yt-preview" [src]="'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg'" alt="ვიდეოს გადახედვა" />
+      }
+      <adm-loc-field [group]="form.controls.title" label="სათაური" [required]="true" />
+      <div class="adm-grid-2">
+        <div class="adm-field">
+          <label class="adm-label" for="v-kind">ტიპი</label>
+          <select id="v-kind" class="adm-input" formControlName="kind">
+            @for (k of kinds; track k.value) { <option [value]="k.value">{{ k.label }}</option> }
+          </select>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="v-date">ეთერის თარიღი</label>
+          <input id="v-date" class="adm-input" type="date" formControlName="airedOn" />
+        </div>
+      </div>
+      <adm-loc-field [group]="form.controls.show" label="გადაცემა" hint="მაგ.: „ღამის კურიერი“" />
+      <adm-loc-field [group]="form.controls.channel" label="ტელეარხი" hint="მაგ.: „იმედი“" />
+      <label class="adm-switch">
+        <input type="checkbox" formControlName="isPublished" /><span class="track" aria-hidden="true"></span>
+        ჩანს საიტზე
+      </label>
+      <div class="adm-panel-actions">
+        <button type="button" class="adm-btn adm-btn-ghost" (click)="close()">გაუქმება</button>
+        <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving()">
+          @if (saving()) { <span class="adm-spinner"></span> } შენახვა
+        </button>
+      </div>
+    </form>
+  }
+</div>

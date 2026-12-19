@@ -16,7 +16,7 @@
       @for (n of visible(); track n.id) {
         <app-news-card [item]="n" />
       } @empty {
-        <p class="empty">{{ t().news.empty }}</p>
+        @if (!loading()) { <p class="empty">{{ t().news.empty }}</p> }
       }
     </div>
 
