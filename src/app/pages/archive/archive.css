@@ -37,8 +37,9 @@
 .player-head h2 { font-family: var(--font-serif); font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; margin-top: 4px; }
 .close { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .close:hover { background: var(--red); }
-.frame { aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
-.frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+/* Pinned to all edges: some mobile browsers ignore height: 100% inside an aspect-ratio box. */
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .soon { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #cdbfc0; }
 @keyframes fade { from { opacity: 0; } }
 
@@ -49,7 +50,13 @@
   .grid { grid-template-columns: 1fr; gap: 24px; }
   .play { width: 56px; height: 56px; }
   .title { font-size: 16px; }
-  .player-backdrop { padding: 12px; align-items: center; }
+  .player-backdrop { padding: 12px; align-items: center; background: #120b0b; }
+  .player { width: 100%; gap: 12px; }
+  .player-head h2 {
+    font-size: 17px; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .player-head .source { font-size: 13px; }
   .frame { border-radius: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {

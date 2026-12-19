@@ -31,6 +31,18 @@ export interface ArchiveVideo {
 export const ARCHIVE: ArchiveVideo[] = [
   {
     title: {
+      ka: 'პოლიტიკური გაერთიანება „ქართული დასის“ ოფისის პრეზენტაცია',
+      en: 'Presentation of the Kartuli Dasi office',
+      ru: 'Презентация офиса политического объединения «Картули Даси»',
+    },
+    show: '',
+    channel: 'დასელები',
+    date: '',
+    kind: 'report',
+    youtube: 'https://www.youtube.com/watch?v=dEiPZzNdr7c',
+  },
+  {
+    title: {
       ka: 'ჯონდი ბაღათურია პოლიტიკაში დაბრუნდა',
       en: 'Jondi Bagaturia returns to politics',
       ru: 'Джонди Багатурия вернулся в политику',
@@ -40,6 +52,18 @@ export const ARCHIVE: ArchiveVideo[] = [
     date: '',
     kind: 'report',
     youtube: 'https://www.youtube.com/watch?v=U9pT8GGKF4A',
+  },
+  {
+    title: {
+      ka: 'ჯონდი ბაღათურიას მწვავე დაპირისპირება მიხეილ სააკაშვილთან პარლამენტში',
+      en: 'Jondi Bagaturia’s heated exchange with Mikheil Saakashvili in Parliament',
+      ru: 'Острая полемика Джонди Багатурии с Михаилом Саакашвили в парламенте',
+    },
+    show: '',
+    channel: 'დასელები',
+    date: '',
+    kind: 'debate',
+    youtube: 'https://www.youtube.com/watch?v=bjd_bLfATVU',
   },
 ];
 
