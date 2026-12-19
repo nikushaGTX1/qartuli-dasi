@@ -26,7 +26,6 @@
     width: 54px; height: 54px; margin-top: -26px; border-radius: 50%;
     background: var(--red); color: var(--white);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 20px rgba(190, 30, 45, .35), 0 0 0 5px var(--white);
     transition: transform .15s ease;
   }
   .join:active .join-circle { transform: scale(.94); }
