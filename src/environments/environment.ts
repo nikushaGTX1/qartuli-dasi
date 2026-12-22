@@ -5,5 +5,5 @@
  * While the API can't be reached, the public site shows its built-in texts.
  */
 export const environment = {
-  apiUrl: 'https://api.kartulidasi.ge',
+  apiUrl: 'https://qartuli-dasi-api-production.up.railway.app',
 };
