@@ -67,6 +67,11 @@ export const ARCHIVE: ArchiveVideo[] = [
   },
 ];
 
+/** True for a video file uploaded in the admin panel (rather than a YouTube link). */
+export function isVideoFile(url: string | null | undefined): url is string {
+  return /^https?:\/\/[^/?#]+\/uploads\/videos\/[\w/-]+\.(mp4|webm)$/.test(url ?? '');
+}
+
 /** Pulls the 11-character video ID out of any YouTube link (or returns the ID itself). */
 export function youtubeId(value: string): string | null {
   const v = value.trim();

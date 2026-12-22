@@ -17,7 +17,11 @@
         <li>
           <button type="button" class="video" (click)="open(v)" [attr.aria-label]="t().archive.play + ': ' + v.title">
             <span class="thumb">
-              <img [src]="v.thumb" alt="" loading="lazy">
+              @if (v.file) {
+                <video [src]="v.file + '#t=0.1'" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              } @else {
+                <img [src]="v.thumb" alt="" loading="lazy">
+              }
               <span class="play" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
               </span>
@@ -56,7 +60,9 @@
         </button>
       </div>
       <div class="frame">
-        @if (playerUrl(); as url) {
+        @if (v.file) {
+          <video [src]="v.file" [attr.aria-label]="v.title" controls autoplay playsinline></video>
+        } @else if (playerUrl(); as url) {
           <iframe [src]="url" [title]="v.title" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         } @else {
           <div class="soon">{{ t().archive.soon }}</div>

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { api } from './api';
-import { ARCHIVE, VideoKind, youtubeId } from './archive';
+import { ARCHIVE, VideoKind, isVideoFile, youtubeId } from './archive';
 import { I18n, loc } from './i18n/i18n.service';
 import { formatDay } from './news.service';
 import { L10n, pick } from './site-content.service';
@@ -24,8 +24,10 @@ export interface VideoCard {
   /** "channel · show", leaving out whichever is empty. */
   source: string;
   kind: VideoKind;
-  /** YouTube id, or null for a placeholder without a video. */
+  /** YouTube id, or null for an uploaded file or a placeholder without a video. */
   id: string | null;
+  /** Address of an uploaded video file, or null. */
+  file: string | null;
   thumb: string;
 }
 
@@ -41,10 +43,10 @@ export class VideosService {
     const lang = this.i18n.lang();
     const src = this.source();
     if (src === 'offline') {
-      return ARCHIVE.map((v) => card(youtubeId(v.youtube), v.kind, loc(v.title, lang), loc(v.show, lang), loc(v.channel, lang), loc(v.date, lang)));
+      return ARCHIVE.map((v) => card(v.youtube, v.kind, loc(v.title, lang), loc(v.show, lang), loc(v.channel, lang), loc(v.date, lang)));
     }
     return (src ?? []).map((v) =>
-      card(youtubeId(v.youtubeUrl), v.kind, pick(v.title, lang), pick(v.show, lang), pick(v.channel, lang), formatDay(v.airedOn, lang)),
+      card(v.youtubeUrl, v.kind, pick(v.title, lang), pick(v.show, lang), pick(v.channel, lang), formatDay(v.airedOn, lang)),
     );
   });
 
@@ -58,7 +60,9 @@ export class VideosService {
   }
 }
 
-function card(id: string | null, kind: VideoKind, title: string, show: string, channel: string, date: string): VideoCard {
+function card(url: string, kind: VideoKind, title: string, show: string, channel: string, date: string): VideoCard {
+  const file = isVideoFile(url) ? url : null;
+  const id = file ? null : youtubeId(url);
   return {
     title,
     show,
@@ -67,6 +71,7 @@ function card(id: string | null, kind: VideoKind, title: string, show: string, c
     source: [channel, show].filter((x) => x.trim()).join(' · '),
     kind,
     id,
+    file,
     thumb: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : 'images/video-placeholder.svg',
   };
 }

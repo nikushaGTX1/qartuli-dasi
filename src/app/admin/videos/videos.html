@@ -1,7 +1,7 @@
 <div class="adm-page-head">
   <div>
     <h1>ვიდეო არქივი</h1>
-    <p class="adm-muted">ტელეგადაცემები, ინტერვიუები, დებატები — ჩასვით YouTube ბმული.</p>
+    <p class="adm-muted">ტელეგადაცემები, ინტერვიუები, დებატები — ატვირთეთ ვიდეო ან ჩასვით YouTube ბმული.</p>
   </div>
   <button type="button" class="adm-btn adm-btn-primary" (click)="openNew()">+ ვიდეოს დამატება</button>
 </div>
@@ -21,6 +21,8 @@
             <div class="adm-thumb wide">
               @if (youtubeId(v.youtubeUrl); as yt) {
                 <img [src]="'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg'" alt="" loading="lazy" />
+              } @else if (isVideoFile(v.youtubeUrl)) {
+                <video [src]="v.youtubeUrl + '#t=0.1'" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
               }
             </div>
             <div class="adm-row-main">
@@ -52,10 +54,36 @@
         <button type="button" class="adm-icon-btn" aria-label="დახურვა" (click)="close()">×</button>
       </div>
       <div class="adm-field" [class.has-error]="form.controls.youtubeUrl.invalid && form.controls.youtubeUrl.touched">
-        <label class="adm-label" for="v-url">YouTube ბმული <span class="adm-req">*</span></label>
-        <input id="v-url" class="adm-input" formControlName="youtubeUrl" placeholder="https://www.youtube.com/watch?v=…" />
+        <span class="adm-label">ვიდეო <span class="adm-req">*</span></span>
+        @if (isVideoFile(form.controls.youtubeUrl.value)) {
+          <video class="adm-video-preview" [src]="form.controls.youtubeUrl.value" controls preload="metadata" playsinline></video>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm danger" (click)="clearVideo()">ვიდეოს შეცვლა</button>
+        } @else {
+          <div
+            class="adm-video-drop"
+            [class.drag]="dragOver()"
+            (dragover)="$event.preventDefault(); dragOver.set(true)"
+            (dragleave)="dragOver.set(false)"
+            (drop)="onDrop($event)"
+          >
+            @if (progress() !== null) {
+              <span role="status">{{ progress()! < 100 ? 'იტვირთება… ' + progress() + '%' : 'ინახება…' }}</span>
+              <progress max="100" [value]="progress()" aria-label="ვიდეოს ატვირთვა"></progress>
+              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" (click)="cancelUpload()">შეჩერება</button>
+            } @else {
+              <label class="adm-btn adm-btn-ghost adm-btn-sm" for="v-file">ვიდეოს ატვირთვა</label>
+              <span class="adm-hint">ან გადმოიტანეთ აქ. MP4, MOV ან WebM, მაქსიმუმ 300 MB.</span>
+            }
+            <input id="v-file" type="file" class="adm-visually-hidden" accept="video/mp4,video/quicktime,video/webm"
+              [disabled]="progress() !== null" (change)="onPick($event)" />
+          </div>
+          @if (progress() === null) {
+            <label class="adm-label adm-or" for="v-url">ან YouTube ბმული</label>
+            <input id="v-url" class="adm-input" formControlName="youtubeUrl" placeholder="https://www.youtube.com/watch?v=…" />
+          }
+        }
         @if (form.controls.youtubeUrl.invalid && form.controls.youtubeUrl.touched) {
-          <p class="adm-error-text">ჩასვით YouTube-ის ვიდეოს ბმული.</p>
+          <p class="adm-error-text">ატვირთეთ ვიდეო ან ჩასვით YouTube-ის ბმული.</p>
         }
       </div>
       @if (youtubeId(form.controls.youtubeUrl.value); as yt) {
@@ -82,7 +110,7 @@
       </label>
       <div class="adm-panel-actions">
         <button type="button" class="adm-btn adm-btn-ghost" (click)="close()">გაუქმება</button>
-        <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving()">
+        <button type="submit" class="adm-btn adm-btn-primary" [disabled]="saving() || progress() !== null">
           @if (saving()) { <span class="adm-spinner"></span> } შენახვა
         </button>
       </div>

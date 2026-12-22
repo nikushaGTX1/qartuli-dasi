@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpEvent } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import { api } from '../../core/api';
@@ -78,6 +78,15 @@ export class AdminApi {
     form.append('file', file, file.name);
     return this.http.post<UploadedImage>(api('/api/admin/uploads'), form);
   }
+
+  /** Sends the file itself (not a form) and reports progress. */
+  uploadVideo(file: File): Observable<HttpEvent<{ url: string }>> {
+    return this.http.post<{ url: string }>(api('/api/admin/uploads/video'), file, {
+      headers: { 'Content-Type': 'application/octet-stream' },
+      reportProgress: true,
+      observe: 'events',
+    });
+  }
 }
 
 const FIELD_NAMES: Record<string, string> = {
@@ -90,7 +99,7 @@ const FIELD_NAMES: Record<string, string> = {
   body: 'ტექსტი',
   category: 'კატეგორია',
   coverImageUrl: 'სურათი',
-  youtubeUrl: 'YouTube ბმული',
+  youtubeUrl: 'ვიდეო',
   kind: 'ტიპი',
   imageUrl: 'სურათი',
   name: 'სახელი',

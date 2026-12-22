@@ -1,4 +1,4 @@
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { authInterceptor } from './admin/core/auth.interceptor';
 import { BrowserModule } from '@angular/platform-browser';
@@ -76,7 +76,7 @@ import { ArchiveTeaser } from './pages/home/archive-teaser/archive-teaser';
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
+    provideHttpClient(withInterceptors([authInterceptor])),
     { provide: TitleStrategy, useClass: I18nTitleStrategy },
   ],
   bootstrap: [App],

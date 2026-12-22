@@ -7,7 +7,7 @@
 .video:hover .title { color: #f3a7ae; }
 .video:hover .play { transform: translate(-50%, -50%) scale(1.08); }
 .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #2a2323; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb img, .thumb video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: 56px; height: 56px; border-radius: 50%; background: var(--white); color: var(--red);
