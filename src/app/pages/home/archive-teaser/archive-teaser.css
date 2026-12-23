@@ -16,7 +16,7 @@
 }
 .source { font-size: 13px; font-weight: 700; color: #e2626e; }
 .title { font-size: 17px; font-weight: 800; line-height: 1.4; transition: color .15s; }
-.all { margin-top: 36px; background: var(--red); border-color: var(--red); color: var(--white); }
+.all { margin-top: 36px; background: var(--red-btn) border-box; border-color: transparent; color: var(--white); }
 .all:hover { background: var(--white); border-color: var(--white); color: var(--red); }
 
 @media (max-width: 768px) {

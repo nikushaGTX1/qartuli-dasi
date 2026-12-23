@@ -1,4 +1,4 @@
-.join { background: var(--red); color: var(--white); }
+.join { background: var(--red-gradient); color: var(--white); }
 .join-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 80px; padding-bottom: 80px; }
 
 .join-text { flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px; }
@@ -25,7 +25,7 @@ input:focus, select:focus { border-color: var(--red); outline: none; box-shadow:
 .error { font-size: 13px; color: var(--red); font-weight: 600; }
 
 .submit {
-  height: 54px; background: var(--red-dark); color: var(--white); border: 0; border-radius: var(--radius);
+  height: 54px; background: var(--red-btn); color: var(--white); border: 0; border-radius: var(--radius);
   font-size: 16px; font-weight: 800; cursor: pointer;
 }
 .submit:hover { background: #6f1019; }

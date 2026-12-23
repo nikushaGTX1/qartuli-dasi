@@ -1,5 +1,5 @@
 .page-header {
-  background: var(--red);
+  background: var(--red-gradient);
   color: var(--white);
   padding: 48px 0 56px;
   position: relative;

@@ -1,7 +1,7 @@
 :host { display: block; position: sticky; top: 0; z-index: 50; }
 
 /* ---------- Top bar (desktop only) ---------- */
-.topbar { background: var(--red-dark); color: var(--white); font-size: 13px; }
+.topbar { background: var(--red-gradient); color: var(--white); font-size: 13px; }
 .topbar-inner {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   gap: 12px; padding-top: 8px; padding-bottom: 8px;
@@ -55,7 +55,7 @@
 .menu-is-open .burger span:nth-child(1) { top: 7px; transform: rotate(45deg); }
 .menu-is-open .burger span:nth-child(2) { opacity: 0; }
 .menu-is-open .burger span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
-.menu-is-open .menu-toggle { background: var(--red); color: var(--white); }
+.menu-is-open .menu-toggle { background: var(--red-btn); color: var(--white); }
 
 /* ---------- Tablet & phone: full-screen menu ---------- */
 @media (max-width: 1240px) {

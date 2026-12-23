@@ -23,7 +23,7 @@
 }
 .newsletter input::placeholder { color: #b9abac; }
 .newsletter button {
-  height: 48px; padding: 0 18px; background: var(--red); color: var(--white);
+  height: 48px; padding: 0 18px; background: var(--red-btn); color: var(--white);
   border: 0; border-radius: var(--radius); font-weight: 700; cursor: pointer;
 }
 .newsletter button:hover { background: #d42a3a; }

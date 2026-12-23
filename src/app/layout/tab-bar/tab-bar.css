@@ -24,7 +24,7 @@
   .join { position: relative; color: var(--red); }
   .join-circle {
     width: 54px; height: 54px; margin-top: -26px; border-radius: 50%;
-    background: var(--red); color: var(--white);
+    background: var(--red-btn); color: var(--white);
     display: flex; align-items: center; justify-content: center;
     transition: transform .15s ease;
   }

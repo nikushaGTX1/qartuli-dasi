@@ -1,4 +1,7 @@
-.hero { position: relative; background: var(--red); color: var(--white); overflow: hidden; }
+.hero {
+  position: relative; color: var(--white); overflow: hidden;
+  background: var(--red-gradient);
+}
 .stars { position: absolute; inset: 0; color: var(--white); opacity: .12; pointer-events: none; }
 .stars svg { position: absolute; }
 
@@ -33,6 +36,8 @@
 }
 
 @media (max-width: 768px) {
+  /* Ends in --hero-end, which the quick links below continue. */
+  .hero { background: linear-gradient(180deg, #b01b29 0%, #8c1520 50%, var(--hero-end) 100%); }
   .hero-inner { padding-top: 36px; padding-bottom: 40px; gap: 0; }
   .hero-text { gap: 16px; }
   .hero-eyebrow {

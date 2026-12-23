@@ -10,7 +10,7 @@ dd { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
 .cta { background: var(--ink); color: var(--white); }
 .cta-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-top: 48px; padding-bottom: 48px; }
 .cta h2 { font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); font-weight: 800; }
-.cta-btn { background: var(--red); color: var(--white); }
+.cta-btn { background: var(--red-btn) border-box; border-color: transparent; color: var(--white); }
 .cta-btn:hover { background: var(--white); border-color: var(--white); color: var(--red); }
 
 @media (max-width: 768px) {
